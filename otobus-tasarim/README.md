@@ -1,4 +1,4 @@
-# Otobüs Tasarım Stüdyosu (sürüm 1.1.5)
+# Otobüs Tasarım Stüdyosu (sürüm 1.1.6)
 
 12 m, körüksüz, 3 kapılı şehir içi otobüs. İçinde birinci şahıs gezilebilen 3D tasarım aracı (Three.js r128, tek dosya).
 
@@ -186,6 +186,12 @@ Sinyaller: DoorRelease, DoorState_K2
 ---
 # Sürümler ve yama notları
 Bundan sonra her güncelleme bir sürüm numarası alır: 1.1.0, 1.1.1 … 1.1.9, sonra 1.2.0. Yama notları uygulamada sol üstteki “Sürüm” bağlantısından da okunur.
+
+## 1.1.6 · 26.11.2026
+- **PinManager taraması (koddan bağımsız)**: derlenen `PinManager…` ASW’sinin ayrı bir kopyası çalıştırılır; her ham pin girişine tek tek 1 (24 V) verilir, ~0,6 s adım koşulur ve değişen çıkışlar kaydedilir. Taranan girişler: ASW girişleri (skaler ve dizi elemanları), adında pin işareti (`S03P15`) ya da Raw / DigIn / Pin geçen global değişkenler, gövdesi olmayan BSW okuma çağrıları (`Dio_ReadChannel(46)` gibi, temel koşuda görülen argümanlarla). Harita o anki seçici NV’lerle çıkar ve NV değişince yeniden taranır.
+- **24 V gösterimi**: butona basınca “24 V → EIOB24 3/15 · ham giriş → PinManager sinyali” ekranın üstünde, günlükte ve pin haritasında yanan satır olarak görünür. PinManager araç modunda çalışıyorsa ham giriş 400 ms gerçekten 1 yapılır, sinyal C kodundan geçer.
+- **Butonlar ve tesisat**: butona PinManager sinyali bir kez tanıtılır (bu tarayıcıda ve profilde saklanır); yazılım pini haritadan gelir. Tesisat pini değiştirilirse kablo o pine taşınmış olur.
+- Derleyici: gövdesi olmayan fonksiyon çağrıları `G.$S[ad]` üzerinden simülatörce yanıtlanabilir; tanımlı değilse eskisi gibi 0.
 
 ## 1.1.5 · 26.11.2026
 - G/Ç katmanı ASW’leri (PinManager, FAP_Manager, NetworkManager, BDC_Dummy) Entegrasyon sayfasında uyarıyla açılabiliyor. Varsayılan kapalı, çünkü ham pin / CAN girişleri simülatörde henüz bağlı değil.
