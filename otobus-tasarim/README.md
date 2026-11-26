@@ -1,4 +1,4 @@
-# Otobüs Tasarım Stüdyosu (sürüm 1.1.6)
+# Otobüs Tasarım Stüdyosu (sürüm 1.1.7)
 
 12 m, körüksüz, 3 kapılı şehir içi otobüs. İçinde birinci şahıs gezilebilen 3D tasarım aracı (Three.js r128, tek dosya).
 
@@ -186,6 +186,11 @@ Sinyaller: DoorRelease, DoorState_K2
 ---
 # Sürümler ve yama notları
 Bundan sonra her güncelleme bir sürüm numarası alır: 1.1.0, 1.1.1 … 1.1.9, sonra 1.2.0. Yama notları uygulamada sol üstteki “Sürüm” bağlantısından da okunur.
+
+## 1.1.7 · 26.11.2026
+- **PinManager Simulink modeli (.slx)**: Entegrasyon sayfasına bırakılır ya da “PinManager modeli (.slx)” ile seçilir; tarayıcıda saklanır. `.slx` açılıp `simulink/blockdiagram.xml` okunur; kök, en çok `PinMB24_SxxPyy_DigIn/AnaIn` girişi olan alt sistemdir. Desteklenen bloklar: Inport, Outport, Goto/From, Constant (sayı, `uint8(0)` ya da parametre adı → NV değeri), MultiPortSwitch, Switch, Logic, RelationalOperator, DataTypeConversion, Product, DataStoreRead (NV), UnitDelay (başlangıç değeri), alt sistemler. `MAN_Library/BusTypeSelection` kütüphane bloğunun içeriği dosyada yok; bus tipi doğrudan seçilir (çıkışlarının hangi `BusTypXxx` bayrağına gittiği modelden okunur).
+- PinManagerB24_Test.slx ile: City Step 2’de 25 giriş pininin hepsi bir sinyale bağlı, 34 çıkış pini; Coach’ta 3 giriş pini; City Step 1 modelde bağlı değil (Terminator). 3/23 pininde `PinMB24_S03P23_DigInSelNv` 0 → D3PB (bebek arabası), 1 → D3W (engelli). Modelin 74 giriş ve 64 çıkışı PinManagerB24_Input.h / _Output.c ile birebir aynı.
+- Butonlar modeldeki sinyallere otomatik eşlenir (STOP → DBF_StStrqHppchBtnForDoorx_I, AÇ → DxSR_StBtnIntDoorx, engelli → DxW_StDoorxWhlchrBtnInsd, bebek arabası → DxPB_StDoorxPrmBtnInsd, yaşlı → DOM_StOldMBtn_I, sürücü → DxM_StDrvrDoorxBtnPosn1). Butona basınca 24 V’un gittiği pin ve oluşan sinyal gösterilir; sinyal C kodunun girişi ise 400 ms verilir, simülatörde o sinyale tanıtılmış buton çalışır. Çıkış pinleri tablosu sinyal 1 olunca hangi pine 24 V gittiğini canlı gösterir.
 
 ## 1.1.6 · 26.11.2026
 - **PinManager taraması (koddan bağımsız)**: derlenen `PinManager…` ASW’sinin ayrı bir kopyası çalıştırılır; her ham pin girişine tek tek 1 (24 V) verilir, ~0,6 s adım koşulur ve değişen çıkışlar kaydedilir. Taranan girişler: ASW girişleri (skaler ve dizi elemanları), adında pin işareti (`S03P15`) ya da Raw / DigIn / Pin geçen global değişkenler, gövdesi olmayan BSW okuma çağrıları (`Dio_ReadChannel(46)` gibi, temel koşuda görülen argümanlarla). Harita o anki seçici NV’lerle çıkar ve NV değişince yeniden taranır.
