@@ -1,4 +1,4 @@
-# Otobüs Tasarım Stüdyosu (sürüm 1.1.4)
+# Otobüs Tasarım Stüdyosu (sürüm 1.1.5)
 
 12 m, körüksüz, 3 kapılı şehir içi otobüs. İçinde birinci şahıs gezilebilen 3D tasarım aracı (Three.js r128, tek dosya).
 
@@ -186,6 +186,9 @@ Sinyaller: DoorRelease, DoorState_K2
 ---
 # Sürümler ve yama notları
 Bundan sonra her güncelleme bir sürüm numarası alır: 1.1.0, 1.1.1 … 1.1.9, sonra 1.2.0. Yama notları uygulamada sol üstteki “Sürüm” bağlantısından da okunur.
+
+## 1.1.5 · 26.11.2026
+- G/Ç katmanı ASW’leri (PinManager, FAP_Manager, NetworkManager, BDC_Dummy) Entegrasyon sayfasında uyarıyla açılabiliyor. Varsayılan kapalı, çünkü ham pin / CAN girişleri simülatörde henüz bağlı değil.
 
 ## 1.1.4 · 26.11.2026
 - **Entegrasyon sayfası** (`#entegrasyon`, göstergedeki “C kodu” butonu da buraya açar):
