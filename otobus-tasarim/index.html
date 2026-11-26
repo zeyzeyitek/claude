@@ -398,6 +398,14 @@ details.cancelled>summary{cursor:pointer;font:600 12px var(--f-mono);color:var(-
 .pz-det summary{cursor:pointer;font-weight:600;font-size:13px} .pz-det .plgrid{margin-top:8px}
 @media (max-width:980px){.pz-grid{grid-template-columns:minmax(0,1fr)} .pz-side{position:static}}
 @media (max-width:640px){.pz-kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .pz-title h3{font-size:24px} .pz-t td.a{white-space:normal}}
+.in-drop{display:grid;gap:8px;justify-items:start;border:2px dashed var(--line);border-radius:12px;padding:16px;background:var(--bg)} .in-drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.in-drop svg{width:28px;height:28px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round} .in-drop b{font:700 16px var(--f-display)} .in-drop>span{font-size:13px;color:var(--muted);line-height:1.45}
+.in-chg{list-style:none;margin:0;padding:0;display:grid} .in-chg>li{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:8px} .in-chg>li:first-child{border-top:0}
+.in-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center} .in-row>div:first-child{flex:1;min-width:180px}
+.in-cnt b{font:600 13px var(--f-mono)} .in-cnt .p,.in-diff .p{color:var(--ok)} .in-cnt .m,.in-diff .m{color:var(--warn)}
+.in-diff{margin:0;max-height:360px;overflow:auto;font:12px/1.55 var(--f-mono);white-space:pre;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.in-steps{margin:0;padding-left:20px;display:grid;gap:6px;font-size:13px;line-height:1.45;color:var(--muted)}
+.pz-pill.bad{background:var(--fail-soft);color:var(--warn)} .pz-num.pin{width:78px;text-align:center}
 .dtype{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:6px} .dtype select{font:500 13px var(--f-body);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 .cdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:8px;vertical-align:1px} .cdot.ok{background:var(--ok)} .cdot.idle{background:transparent;box-shadow:inset 0 0 0 2px var(--ok)} .cbad{color:var(--warn)} .cdot.bad{background:var(--warn)}
 .csrc .chd2{align-items:flex-start} .crun{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)} .crun .sp{flex:1}
@@ -411,9 +419,9 @@ details.cancelled>summary{cursor:pointer;font:600 12px var(--f-mono);color:var(-
   <div id="hoverLabel" class="float" hidden></div>
 
   <div id="brand" class="float">
-    <div class="eyebrow"><button class="verbtn" id="verBtn" title="Yama notlarını aç">Sürüm <b id="verNo">1.1.3</b> · yama notları</button></div>
+    <div class="eyebrow"><button class="verbtn" id="verBtn" title="Yama notlarını aç">Sürüm <b id="verNo">1.1.4</b> · yama notları</button></div>
     <h1>Solo otobüs <span class="led">12M</span> · 3 kapı</h1>
-    <nav class="views" aria-label="Sayfa"><button class="vbtn" data-view="sim" aria-current="page">Simülatör</button><button class="vbtn" data-view="reqs" aria-current="false">Gereksinimler</button><button class="vbtn" data-view="sigs" aria-current="false">Sinyaller</button><button class="vbtn" data-view="code" aria-current="false">C Kod</button><button class="vbtn" data-view="par" aria-current="false">Parametreler</button></nav>
+    <nav class="views" aria-label="Sayfa"><button class="vbtn" data-view="sim" aria-current="page">Simülatör</button><button class="vbtn" data-view="reqs" aria-current="false">Gereksinimler</button><button class="vbtn" data-view="sigs" aria-current="false">Sinyaller</button><button class="vbtn" data-view="code" aria-current="false">C Kod</button><button class="vbtn" data-view="int" aria-current="false">Entegrasyon</button><button class="vbtn" data-view="par" aria-current="false">Parametreler</button></nav>
   </div>
 
   <div id="modebar" class="float" role="toolbar" aria-label="Görünüm">
@@ -542,7 +550,7 @@ details.cancelled>summary{cursor:pointer;font:600 12px var(--f-mono);color:var(-
   <div id="docs" hidden>
     <header class="dhead">
       <h2 id="docTitle">Gereksinimler</h2>
-      <nav class="views" aria-label="Sayfa"><button class="vbtn" data-view="sim" aria-current="false">Simülatör</button><button class="vbtn" data-view="reqs" aria-current="false">Gereksinimler</button><button class="vbtn" data-view="sigs" aria-current="false">Sinyaller</button><button class="vbtn" data-view="code" aria-current="false">C Kod</button><button class="vbtn" data-view="par" aria-current="false">Parametreler</button></nav>
+      <nav class="views" aria-label="Sayfa"><button class="vbtn" data-view="sim" aria-current="false">Simülatör</button><button class="vbtn" data-view="reqs" aria-current="false">Gereksinimler</button><button class="vbtn" data-view="sigs" aria-current="false">Sinyaller</button><button class="vbtn" data-view="code" aria-current="false">C Kod</button><button class="vbtn" data-view="int" aria-current="false">Entegrasyon</button><button class="vbtn" data-view="par" aria-current="false">Parametreler</button></nav>
       <input type="search" id="docSearch" placeholder="Ara…" aria-label="Ara">
     </header>
     <div class="dbody"><nav class="dtoc" id="dtoc" aria-label="İçindekiler"></nav><main class="dmain" id="dmain"></main></div>
@@ -599,6 +607,10 @@ const DOOR_T=2.4;
 const airMin=()=>Math.min(...DOORS.map(d=>doorS[d.id].air));Object.defineProperty(V,'air',{get:airMin,enumerable:false});
 /* ---- sürüm / yama notları: 1.1.0, 1.1.1 … 1.1.9 → 1.2.0 ---- */
 const CHANGELOG=[
+ {v:'1.1.4',d:'26.11.2026',items:[
+  'Yeni “Entegrasyon” sayfası (#entegrasyon): entegrasyon zip’i ya da klasörü bırakılınca tüm ASW’ler derlenir ve araç modu (C kodu) kendiliğinden başlar. Yüklü paket, her ASW’nin durumu (çalışıyor / derlenemedi / G/Ç katmanı / kapalı) ve hata mesajı görünür; ASW tek tek açılıp kapatılır. Göstergedeki “C kodu” butonu bu sayfayı açar.',
+  'Elle değişen dosyalar Entegrasyon sayfasında listelenir: +/− satır sayısı, satır satır fark, “Kodda aç”, “Orijinale dön”, “Değişenleri derle”, değişenleri zip olarak indir.',
+  'Tesisat (pin) testi: her buton için tesisattaki pini ve yazılımın o fonksiyonu okuduğu pini girin (ör. 3/15). Pinler uyuşmazsa butona basınca sinyal yazılımın o pine atadığı fonksiyona gider ya da hiçbir yere gitmez; günlüğe yazılır. Araç bazlı profil indirilir / yüklenir. Pin manager NV’leri (PinMB24_SxxPyy_…Nv) listelenir.']},
  {v:'1.1.3',d:'10.11.2026',items:[
   'Simülatör artık araca yazılmış NV değerlerine göre çalışıyor. Program atılmamış araçta tüm NV’ler 0: Türfreigabe çıkış vermez (DR_StsFctEnaNv), sürücü K butonları (DxM), otomatik mod (DxA), STOP / AÇ butonları (DxSR), bebek arabası / engelli / yaşlı (DxPB, DxW, DOM), durak freni (DBSBR), kabin kapısı (DAD), kapı kurulumu (DOP_StDoorxInstd), kapı temel kontrolü (BBC), kapanma buzzer’ı (DxBZ), elektrikli rampa (ER) ve manuel rampa (MR) kendi NV’leri 0 iken çalışmaz. Engellenen her işlem günlüğe hangi NV’nin 0 olduğunu yazar.',
   'Türfreigabe açıkken DR_StsFctEnaNv 0’a çekilirse Türfreigabe kapanır.',
@@ -1518,11 +1530,12 @@ function setView(v,query){
   const s=$('#docSearch');s.value=query||'';
   if(v==='reqs'){$('#docTitle').textContent='Gereksinimler';s.placeholder='Ara: REQ no, metin, sinyal…';renderDocReqs();}
   if(v==='code'){$('#docTitle').textContent='C Kod';s.placeholder='Ara: giriş, çıkış, parametre…';renderCode();}
-  $('#docs').classList.toggle('pz-full',v==='par');s.hidden=v==='par';
+  $('#docs').classList.toggle('pz-full',v==='par'||v==='int');s.hidden=v==='par'||v==='int';
+  if(v==='int'){$('#docTitle').textContent='Entegrasyon';renderInt();}
   if(v==='par'){$('#docTitle').textContent='Parametreler';renderPar();}
   if(v==='sigs'){$('#docTitle').textContent='Sinyaller';s.placeholder='Ara: sinyal adı, açıklama (envanterde 6.082 sinyal)…';loadInv().catch(()=>{});renderSigView();}
   if(v!=='sim'){$('#dmain').scrollTop=0;}else $('#view').focus({preventScroll:true});
-  try{const h=v==='reqs'?'#gereksinimler':v==='sigs'?'#sinyaller':v==='code'?'#ckod':v==='par'?'#parametre':'';if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search);}catch(e){}
+  try{const h=v==='reqs'?'#gereksinimler':v==='sigs'?'#sinyaller':v==='code'?'#ckod':v==='par'?'#parametre':v==='int'?'#entegrasyon':'';if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search);}catch(e){}
 }
 function applyDocSearch(){
   const q=$('#docSearch').value.trim().toLowerCase();
@@ -1543,25 +1556,26 @@ $('#dmain').addEventListener('mouseleave',()=>{CH.hx=null;},true);
 $('#dmain').addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('aswd')&&d.open)fillAsw(d);if(!d.classList||!d.classList.contains('gdet')||d.dataset.g==='_add')return;const gid=d.dataset.g;
   if(d.open){if(!$('#docSearch').value.trim())OPEN_G.add(gid);const el=d.querySelector('[data-gl]');if(el&&!el.dataset.filled)fillChapter(gid,$('#docSearch').value.trim().toLowerCase());}
   else if(!$('#docSearch').value.trim())OPEN_G.delete(gid);},true);
-$('#dmain').addEventListener('input',e=>{if(VIEW==='code')cCodeInput(e);if(VIEW==='par')plInput(e);});
+$('#dmain').addEventListener('input',e=>{if(VIEW==='code')cCodeInput(e);if(VIEW==='par')plInput(e);if(VIEW==='int')intInput(e);});
 $('#dmain').addEventListener('scroll',e=>{if(e.target.id==='cTa'){const g=$('#cGut');if(g)g.scrollTop=e.target.scrollTop;}},true);
 $('#dmain').addEventListener('keydown',e=>{if(e.target.id==='cTa'&&e.key==='Tab'&&!e.shiftKey){e.preventDefault();const t=e.target,a=t.selectionStart;t.setRangeText('  ',a,t.selectionEnd,'end');cCodeInput({target:t});}
   if(e.target.id==='cTa'&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();const A=CSIM.asws[CSIM.sel];if(A)A.active=true;cRebuildDirty().then(renderCode);}});
-$('#dmain').addEventListener('dragover',e=>{if(VIEW!=='code')return;e.preventDefault();const d=$('#cDrop');if(d)d.classList.add('over');});
+$('#dmain').addEventListener('dragover',e=>{if(VIEW!=='code'&&VIEW!=='int')return;e.preventDefault();const d=$('#cDrop');if(d)d.classList.add('over');});
 $('#dmain').addEventListener('dragleave',()=>{const d=$('#cDrop');if(d)d.classList.remove('over');});
-$('#dmain').addEventListener('drop',e=>{if(VIEW!=='code')return;e.preventDefault();const dt=e.dataTransfer;if(!dt)return;
+$('#dmain').addEventListener('drop',e=>{if(VIEW==='int'){e.preventDefault();const d=$('#cDrop');if(d)d.classList.remove('over');if(e.dataTransfer&&e.dataTransfer.files.length)intImport(e.dataTransfer.files);return;}if(VIEW!=='code')return;e.preventDefault();const dt=e.dataTransfer;if(!dt)return;
   const ents=[...(dt.items||[])].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
   if(ents.some(x=>x.isDirectory)){const out=[];const walk=en=>new Promise(res=>{if(en.isFile){en.file(f=>{if(/\.(c|h)$/i.test(f.name))out.push({name:en.fullPath.replace(/^\//,''),read:()=>f.text()});res();},()=>res());return;}
       const r=en.createReader(),all=[];const more=()=>r.readEntries(b=>{if(!b.length){Promise.all(all.map(walk)).then(res);return;}all.push(...b);more();},()=>res());more();});
     const st=$('#cImp');if(st)st.textContent='Klasör okunuyor…';Promise.all(ents.map(walk)).then(()=>cImportEntries(out,ents.find(x=>x.isDirectory).name+' (klasör)')).catch(err=>{if(st)st.textContent='';cNotice('Klasör içe aktarılamadı: '+err.message,'bad');});return;}
   if(dt.files.length)cAddFiles(dt.files);});
-$('#dmain').addEventListener('change',e=>{if(VIEW==='code'&&cCodeChange(e))return;if(VIEW==='par'&&plChange(e))return;
+$('#dmain').addEventListener('change',e=>{if(VIEW==='code'&&cCodeChange(e))return;if(VIEW==='par'&&plChange(e))return;if(VIEW==='int'&&intChange(e))return;
   if(e.target.id==='cwin'){const v=+e.target.value;if(v){CH.win=v;CH.start=null;if(!CH.live)CH.end=REC.now();CH.title='';renderSigView();}return;}
   if(e.target.id==='cadd'){if(e.target.value){CH.sel.push(e.target.value);renderSigView();}return;}const s=e.target.closest('select[data-mv]');if(!s)return;const r=IMPORTED.find(x=>x.id===s.dataset.mv);if(!r)return;
   r.group=s.value;LST[r.id]=Object.assign(LST[r.id]||{},{g:s.value});saveLST();log(`${r.id} → bölüm: ${REQ_GROUPS.find(g=>g.id===s.value).tr}`);renderDocReqs();openReq(r.id);});
 $('#dmain').addEventListener('click',e=>{
   if(VIEW==='code'&&cCodeClick(e))return;
   if(VIEW==='par'&&plClick(e))return;
+  if(VIEW==='int'&&intClick(e))return;
   const t=e.target.closest('button,a');if(!t)return;
   if(t.dataset.sig){e.preventDefault();const n=t.dataset.sig;if(SIGN.has(n)){SIG_MODE='live';setView('sigs',n);}else{setView('sigs');openInvSig(n);}}
   if(t.id==='runAll'){runAllDemos();return;}
@@ -1650,7 +1664,7 @@ function closeDoor(id,src,reason){
   if(!airUse(id,src))return false;
   s.state='CLOSING';s.beepT=0;s.timer=0;s.hold=false;log(`${src} → Kapı ${id}: ${prev} → CLOSING`+(reason?` (${reason})`:''));return true;
 }
-function doorToggle(id,src){PRS['DrvBtn_K'+id]=performance.now();SFX.click([5.36,0.98,-0.32]);if(!cDrivesDoors()&&!nvOn(`D${id}M_StsFctEnaNv`))return nvBlock(src,`Sürücü butonu K${id}`,`D${id}M_StsFctEnaNv`);const s=doorS[id];if(s.state==='CLOSED'||s.state==='CLOSING')openDoor(id,src,false);else closeDoor(id,src);}
+function doorToggle(id,src){if(pinRedirect('drv'+id,src))return;PRS['DrvBtn_K'+id]=performance.now();SFX.click([5.36,0.98,-0.32]);if(!cDrivesDoors()&&!nvOn(`D${id}M_StsFctEnaNv`))return nvBlock(src,`Sürücü butonu K${id}`,`D${id}M_StsFctEnaNv`);const s=doorS[id];if(s.state==='CLOSED'||s.state==='CLOSING')openDoor(id,src,false);else closeDoor(id,src);}
 function autoOpen(ids,src,forceHold){
   ids.forEach(id=>{const s=doorS[id],hold=!!forceHold||zoneHold(id);
     if(s.state==='OPEN'||s.state==='OPENING'){
@@ -1672,7 +1686,7 @@ function setRelease(on,src){
     if(hadOeff.length&&!V.doorLock){const r=reqFor('oeffnung');r.seen.opened=true;setReq(r,r.seen.pending?'pass':'progress',`Türfreigabe verildi → bekleyen Öffnung isteği ${hadOeff.map(z=>'K'+z).join(', ')} açtı`);}}
   else DOORS.forEach(d=>{const s=doorS[d.id];if(s.auto&&(s.state==='OPEN'||s.state==='OPENING')){s.hold=false;closeDoor(d.id,'Türfreigabe kapatıldı');}s.auto=false;s.timer=0;});
 }
-function doorRequest(id,src){
+function doorRequest(id,src){if(pinRedirect('oef'+id,src))return;
   PRS['OeffBtn_K'+id]=performance.now();
   if(!nvOn(`D${id}SR_StsFcnEnaNv`))return nvBlock(src,`Kapı ${id} AÇ butonu`,`D${id}SR_StsFcnEnaNv`);
   SFX.click(camera.position.toArray());const s=doorS[id],r=reqFor('oeffnung');
@@ -1685,7 +1699,7 @@ function doorRequest(id,src){
   if(doorS[id].state==='OPENING'||doorS[id].state==='OPEN')RQ('auto18637','pass',`Türfreigabe aktifken yolcu AÇ butonu K${id}'yi otomatik açtı; açık kalma süresi ${AUTO_T} s (parametre)`);
   setReq(r,!only?'fail':(r.seen.pending?'pass':'progress'),only?`${src} → Türfreigabe açıkken yalnızca K${id} açıldı`+(r.seen.pending?'':' (Türfreigabe kapalıyken de dene)'):`${src} → başka kapılar da etkilendi`);
 }
-function stopRequest(kind,src,zone){
+function stopRequest(kind,src,zone){if(pinRedirect(kind?({stroller:'str',prm:'prm',elderly:'eld'})[kind]+zone:'stop'+zone,src))return;
   PRS[(kind?'SpecBtn_K':'StopBtn_K')+zone]=performance.now();if(kind)PRS[kind+'_K'+zone]=performance.now();
   {const n=kind==='stroller'?`D${zone}PB_StsFcnEnaNv`:kind==='prm'?`D${zone}W_StsFcnEnaNv`:kind==='elderly'?'DOM_StsFctEnaNv':`D${zone}SR_StsFcnEnaNv`;if(!nvOn(n))return nvBlock(src,kind?KIND[kind].name+' butonu':'STOP butonu',n);}
   if(doorS[zone].state!=='CLOSED'){SFX.click(camera.position.toArray());log(`${src} → Kapı ${zone} kapalı değil, istek saklanmadı (2021.19171)`+(V.release&&kind?'; otomatik kapı mantığı uygulandı':''));if(V.release&&kind)autoOpen([zone],src,true);return;}
@@ -2157,7 +2171,7 @@ function renderCluster(){drawCluster(hudG,880,330);drawCluster(c3G,880,330);clus
 [1,2,3].forEach(k=>{const el=document.getElementById('kr'+k);el.addEventListener('input',()=>{KREIS[k].set=+el.value;applyLighting();});el.addEventListener('change',()=>log(`İç aydınlatma Kreis ${k} ayarı = ${KREIS[k].set} %`));});
 $('#hDrive').onclick=()=>toggleDrive('Gösterge HUD');$('#hHome').onclick=()=>goHome();$('#demoStop').onclick=()=>{if(DEMO)DEMO.cancel=true;};
 (()=>{const g=$('#hDrvIcon').getContext('2d');g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(22,22,15,0,7);g.stroke();g.beginPath();g.arc(22,22,4,0,7);g.fill();g.fillStyle='#fff';g.fill();[0,2.1,4.2].forEach(a=>{g.beginPath();g.moveTo(22,22);g.lineTo(22+15*Math.cos(a+1.57),22+15*Math.sin(a+1.57));g.stroke();});})();
-$('#hLight').onclick=()=>pressBtn(BTN[4],'Gösterge HUD');$('#hC').onclick=()=>setView('code');$('#hAir').onclick=()=>airSupply('Gösterge HUD');
+$('#hLight').onclick=()=>pressBtn(BTN[4],'Gösterge HUD');$('#hC').onclick=()=>setView('int');$('#hAir').onclick=()=>airSupply('Gösterge HUD');
 {const box=$('#dAir');box.innerHTML=DOORS.map(d=>`<span>Kapı ${d.id}</span><b id="air${d.id}">—</b><button class="sfb" data-airfill="${d.id}">Hava ver</button><button class="sfb" data-airleak="${d.id}" aria-pressed="false">Kaçak</button>`).join('');
   box.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.airfill)airSupply('Yan panel',+t.dataset.airfill);if(t.dataset.airleak){const z=+t.dataset.airleak;airLeak(z,!doorS[z].leak,'Yan panel');}updSidePanel();});
   $('#nvSide').addEventListener('change',e=>nvMode(e.target.checked,'Yan panel'));$('#nvSideAll').onclick=()=>{nvSetAll(1,'Yan panel');updSidePanel();};
@@ -3209,7 +3223,7 @@ function cTocHTML(){const q=($('#docSearch').value||'').trim().toLowerCase();con
   const st=n=>CSIM.errs[n]||(CSIM.chk[n]&&!CSIM.chk[n].ok)?'<i class="cdot bad" title="Derlenemedi"></i>':CSIM.mods[n]?'<i class="cdot ok" title="Çalışıyor"></i>':CSIM.chk[n]?'<i class="cdot idle" title="Derlendi, çalışmıyor"></i>':'<i class="cdot"></i>';
   return `<div class="tochead">ASW’ler${CSIM.src?' · '+cAswNames().length:''}</div>${names.map(n=>`<a class="tocg${CSIM.sel===n?' cur':''}" href="#" data-casw="${esc(n)}"><span>${st(n)}${esc(n)}</span><em>${cChanged(CSIM.asws[n])?'değişti':''}</em></a>`).join('')||'<p class="note tocnote">Eşleşen ASW yok.</p>'}
     <p class="note tocnote">Dolu yeşil: çalışıyor · boş yeşil: derlendi, çalışmıyor · turuncu: derlenemedi. Dosyalar yalnızca bu tarayıcıda saklanır; yayınlanan sayfaya eklenmez.</p>`;}
-function renderCode(){
+function renderCode(){if(VIEW!=='code'){if(VIEW==='int')renderInt();return;}
   const names=cAswNames();$('#dtoc').innerHTML=names.length?cTocHTML():'<div class="tochead">ASW’ler</div><p class="note tocnote">Henüz kod yok.</p>';
   const m=$('#dmain');
   const drop=(big)=>`<div class="cdrop${big?'':' small'}" id="cDrop"><b>${big?'B24 entegrasyonunu yükleyin':'Yeni sürüm yükle'}</b>
@@ -3683,7 +3697,92 @@ function plChange(e){const t=e.target;
   if(t.id==='plImp'&&t.files[0]){const f=t.files[0];f.text().then(x=>{plImport(x,f.name);renderPar();}).catch(err=>cNotice('Liste okunamadı: '+err.message,'bad'));return true;}
   if(t.id==='plXls'&&t.files[0]){const f=t.files[0];plImportXlsx(f).then(()=>renderPar()).catch(err=>cNotice('Excel içe aktarılamadı: '+err.message,'bad'));return true;}
   return false;}
-const hashView=()=>{const h=location.hash;if(h==='#gereksinimler')setView('reqs');else if(h==='#sinyaller')setView('sigs');else if(h==='#ckod')setView('code');else if(h==='#parametre')setView('par');};hashView();addEventListener('hashchange',hashView);
+/* ================= Entegrasyon: zip → otomatik derle ve çalıştır, değişen dosyalar, tesisat (pin) testi ================= */
+const INT={diff:{},busy:false,msg:''};
+async function intRunAll(src){const ns=cAswNames();if(!ns.length)return;INT.busy=true;intStatus('ASW’ler derleniyor…');
+  try{await cCheckAll();const bad=ns.filter(n=>CSIM.chk[n]&&!CSIM.chk[n].ok);ns.forEach(n=>{CSIM.asws[n].active=!bad.includes(n)&&!C_IO_ASW.test(n);});cSaveCfg();
+    await cBuildActive();if(CSIM.build){if(CSIM.on)cInitG();else cSetOn(true);}
+    INT.msg=`${Object.keys(CSIM.mods).length} ASW çalışıyor`+(bad.length?` · ${bad.length} derlenemedi`:'')+(ns.filter(n=>C_IO_ASW.test(n)).length?` · G/Ç katmanı simülatörden`:'');
+    log(`${src} → entegrasyon derlendi ve çalıştırıldı: ${INT.msg}`);}
+  finally{INT.busy=false;intStatus('');if(VIEW==='int')renderInt();}}
+const intStatus=t=>{const e=$('#cImp');if(e)e.textContent=t;};
+async function intImport(files){const f=[...files];if(!f.length)return;INT.msg='';
+  const before=CSIM.src&&CSIM.src.date;
+  if(f.length>1&&f.some(x=>(x.webkitRelativePath||'').includes('/')))await cImportFolder(f);else if(f.length===1&&await cSniff(f[0])==='zip')await cImportZip(f[0]);else{cNotice('Entegrasyon için .zip dosyası ya da klasör seçin','bad');return;}
+  for(let i=0;i<600&&CSIM.checking;i++)await new Promise(r=>setTimeout(r,100));
+  if(CSIM.src&&CSIM.src.date!==before)await intRunAll('Entegrasyon');else if(VIEW==='int')renderInt();}
+function intChanged(){const out=[];cAswNames().forEach(n=>Object.entries(CSIM.asws[n].files).forEach(([b,f])=>{if(!/^SIM_/i.test(b)&&f.cur!==f.orig){const d=cDiff(f.orig,f.cur);out.push({asw:n,file:b,f,add:d.filter(x=>x.t==='+').length,del:d.filter(x=>x.t==='-').length,d});}}));return out;}
+function intAswState(n){const a=CSIM.asws[n];if(CSIM.errs[n]||(CSIM.chk[n]&&!CSIM.chk[n].ok))return ['bad','Derlenemedi'];if(C_IO_ASW.test(n))return ['io','G/Ç katmanı'];
+  if(CSIM.mods[n])return a.dirty?['warn','Değişti, derlenmedi']:CSIM.on?['ok','Çalışıyor']:['idle','Derlendi'];return a.active?['idle','Bekliyor']:['off','Kapalı'];}
+function renderInt(){if(!PLX.db)plLoad().then(()=>{if(VIEW==='int'){const p=$('#inPins');if(p)p.innerHTML=pinHTML();}}).catch(()=>{});const m=$('#dmain');$('#docs').classList.add('pz-full');const ns=cAswNames(),src=CSIM.src,ch=intChanged(),run=Object.keys(CSIM.mods).length;
+  const dz=`<div class="in-drop" id="cDrop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>${ns.length?'Yeni entegrasyon sürümünü bırakın':'Entegrasyon zip’ini buraya bırakın'}</b><span>Zip ya da açılmış klasör. ASW’ler ayrılır, hepsi derlenir ve araç modu otomatik başlar.</span>
+    <div class="pz-acts"><label class="pbtn">Zip seç<input type="file" id="inZip" accept=".zip" hidden></label><label class="sfb">Klasör seç<input type="file" id="inDir" webkitdirectory directory multiple hidden></label></div><div class="note" id="cImp" role="status">${INT.busy?'Derleniyor…':''}</div></div>`;
+  m.innerHTML=`<div class="pz">
+   <header class="pz-head"><div class="pz-title"><div class="eyebrow">B24 entegrasyonu · C kodu</div><h3>Entegrasyon</h3>
+     <p>Yüklenen entegrasyondaki ASW’ler tarayıcıda derlenir ve simülatörü araç gibi sürer: kapıları, Türfreigabe’yi ve durak frenini C kodu yönetir. Elle değiştirilen dosyalar aşağıda farklarıyla listelenir.</p></div>
+     <div class="pz-mode"><span>Araç modu (C kodu çalışsın)</span><label class="sw big"><input type="checkbox" id="inOn" ${CSIM.on?'checked':''} ${CSIM.build?'':'disabled'} aria-label="Araç modu"><i></i></label><em>${CSIM.on?`Açık: ${CSIM.order.length} ASW, adım ${CSIM.period} ms`:CSIM.build?'Kapalı: simülatör kendi mantığıyla çalışıyor':'Derlenmiş kod yok'}</em></div></header>
+   <div class="pz-kpis"><div class="pz-kpi"><b>${ns.length}</b><span>ASW yüklü</span></div><div class="pz-kpi"><b>${run}</b><span>ASW çalışıyor</span></div><div class="pz-kpi"><b>${ch.length}</b><span>dosya elle değişti</span></div><div class="pz-kpi"><b>${ns.filter(n=>intAswState(n)[0]==='bad').length}</b><span>derlenemedi</span></div></div>
+   <div class="pz-grid"><div class="pz-main">
+    ${src?`<section class="pz-card"><div class="pz-sech"><div><h4>${esc(src.name)}</h4><p class="note">${new Date(src.date).toLocaleString('tr-TR')} · ${src.asw} ASW · ${src.files} dosya · ${src.common} ortak başlık${src.skipped?` · ${src.skipped} dosya alınmadı (test vb.)`:''}</p></div>
+      <div class="pz-acts"><button class="pbtn" data-inact="runall">Tümünü derle ve çalıştır</button>${ch.length?'<button class="sfb" data-inact="rebuild">Değişenleri derle</button>':''}<button class="sfb" data-inact="clear">Kodu sil</button></div></div>${INT.msg?`<p class="note">${esc(INT.msg)}</p>`:''}
+      <div class="pz-tw"><table class="pz-t"><thead><tr><th>ASW</th><th>Durum</th><th>Dosya</th><th>Değişen</th><th>Çalışsın</th></tr></thead><tbody>${ns.map(n=>{const a=CSIM.asws[n],[k,l]=intAswState(n),nc=Object.entries(a.files).filter(([b,f])=>!/^SIM_/i.test(b)&&f.cur!==f.orig).length,er=CSIM.errs[n]||(CSIM.chk[n]&&!CSIM.chk[n].ok&&CSIM.chk[n]);
+        return `<tr><td><button class="linkbtn" data-inasw="${esc(n)}">${esc(n)}</button>${er&&er.msg?`<code class="b">${esc(String(er.msg).slice(0,140))}</code>`:''}</td><td><span class="pz-pill ${k==='ok'?'on':k==='warn'||k==='bad'?'part':''}">${l}</span></td><td class="a">${Object.keys(a.files).length}</td><td class="a">${nc||'—'}</td><td class="v">${C_IO_ASW.test(n)?'<span class="note">simülatör</span>':`<label class="sw"><input type="checkbox" data-inact-on="${esc(n)}" ${a.active?'checked':''} aria-label="${esc(n)} çalışsın"><i></i></label>`}</td></tr>`;}).join('')}</tbody></table></div></section>`:''}
+    <section class="pz-card"><div class="pz-sech"><div><h4>Elle değişen dosyalar</h4><p class="note">C Kod sayfasında düzenlenen dosyalar. Orijinal, son yüklenen entegrasyondaki halidir.</p></div>${ch.length?'<div class="pz-acts"><button class="sfb" data-inact="dlchg" data-lbl="Değişenleri indir (.zip)">Değişenleri indir (.zip)</button></div>':''}</div>
+      ${ch.length?`<ul class="in-chg">${ch.map(c=>{const k=c.asw+'/'+c.file,open=!!INT.diff[k];return `<li><div class="in-row"><div><code class="n">${esc(c.file)}</code><code class="b">${esc(c.asw)}${CSIM.asws[c.asw].dirty?' · derlenmedi':''}</code></div><span class="in-cnt"><b class="p">+${c.add}</b> <b class="m">−${c.del}</b></span>
+        <div class="pz-acts"><button class="sfb" data-indiff="${esc(k)}" aria-expanded="${open}">${open?'Farkı gizle':'Farkı göster'}</button><button class="sfb" data-inopen="${esc(k)}">Kodda aç</button><button class="sfb" data-inorig="${esc(k)}">Orijinale dön</button></div></div>
+        ${open?`<pre class="in-diff">${c.d.slice(0,600).map(x=>x.t==='+'?`<span class="p">+ ${String(x.b).padStart(5)} │ ${esc(x.txt)}</span>`:x.t==='-'?`<span class="m">− ${String(x.a).padStart(5)} │ ${esc(x.txt)}</span>`:`<span>  ${esc(x.txt)}</span>`).join('\n')}${c.d.length>600?`\n… ${c.d.length-600} satır daha`:''}</pre>`:''}</li>`;}).join('')}</ul>`:`<p class="pz-empty">${ns.length?'Elle değiştirilmiş dosya yok. C Kod sayfasında bir dosyayı düzenleyince burada farkıyla görünür.':'Henüz entegrasyon yüklenmedi.'}</p>`}</section>
+    <section class="pz-card" id="inPins">${pinHTML()}</section>
+   </div><aside class="pz-side"><section class="pz-card">${dz}</section>
+    <section class="pz-card"><h4>Nasıl çalışır</h4><ol class="in-steps"><li>Zip’i bırakın: <code>…/ASW/&lt;ASW&gt;/src/*.c, *.h</code> aranır, ortak başlıklar paylaşılır.</li><li>Tüm ASW’ler derlenir; derlenemeyen ve G/Ç katmanı (PinManager, FAP_Manager…) dışarıda kalır, diğerleri araç modunda çalışır.</li><li>NV değerleri Parametreler sayfasından gelir.</li><li>Kodu C Kod sayfasında değiştirip “Değişenleri derle” ile uygulayın; farklar burada görünür.</li></ol>
+      <div class="pz-acts"><button class="sfb" data-goview="code">C Kod sayfası</button><button class="sfb" data-goview="par">Parametreler</button></div></section></aside></div></div>`;}
+/* ---- tesisat (pin) testi: cihaz → tesisat pini (hw) ; fonksiyonun yazılımda okuduğu pin (sw). Eşleşmezse sinyal başka fonksiyona gider ya da hiçbir yere ---- */
+const PIN_DEV=[...[1,2,3].map(z=>({id:'stop'+z,ad:`STOP butonları · bölge K${z}`,fire:s=>stopRequest(null,s,z)})),
+  ...[2,3].map(z=>({id:'str'+z,ad:`Bebek arabası butonu · K${z}`,fire:s=>stopRequest('stroller',s,z)})),...[2,3].map(z=>({id:'prm'+z,ad:`Engelli butonu · K${z}`,fire:s=>stopRequest('prm',s,z)})),
+  {id:'eld2',ad:'Yaşlı yolcu butonu · K2',fire:s=>stopRequest('elderly',s,2)},...[1,2,3].map(z=>({id:'oef'+z,ad:`Kapı ${z} AÇ butonu (iç/dış)`,fire:s=>doorRequest(z,s)})),
+  ...[1,2,3].map(z=>({id:'drv'+z,ad:`Sürücü kapı butonu K${z}`,fire:s=>doorToggle(z,s)}))];
+const PIN={map:{},busy:false,veh:''};try{const o=JSON.parse(localStorage.getItem('otobus.pinmap')||'{}');PIN.map=o.map||{};PIN.veh=o.veh||'';}catch(e){}
+const pinSave=()=>{try{localStorage.setItem('otobus.pinmap',JSON.stringify({map:PIN.map,veh:PIN.veh}));}catch(e){}};
+const pinNorm=v=>{v=String(v||'').trim().toUpperCase();let m=v.match(/^S?0*(\d{1,2})\s*[\/P\-_ .]\s*0*(\d{1,2})$/);return m?`S${m[1].padStart(2,'0')}P${m[2].padStart(2,'0')}`:v;};
+const pinLbl=p=>{const m=/^S(\d+)P(\d+)$/.exec(p||'');return m?`${+m[1]}/${+m[2]}`:p;};
+function pinRoute(id){const me=PIN.map[id]||{};if(!me.hw)return {to:id};if(me.sw===me.hw)return {to:id};const other=PIN_DEV.find(d=>d.id!==id&&(PIN.map[d.id]||{}).sw===me.hw);if(other)return {to:other.id,hw:me.hw};if(!me.sw)return {to:id};return {to:null,hw:me.hw};}
+function pinRedirect(id,src){if(PIN.busy||NVM.demo)return false;const r=pinRoute(id);if(r.to===id)return false;const me=PIN_DEV.find(d=>d.id===id);
+  if(!r.to){log(`${src} → Tesisat: “${me.ad}” ${pinLbl(r.hw)} pinine bağlı, yazılım bu pini hiçbir fonksiyon için okumuyor → sinyal kayboldu`,'warn');try{SFX.buzz([5.4,1,-0.5]);}catch(e){}return true;}
+  const to=PIN_DEV.find(d=>d.id===r.to);log(`${src} → Tesisat: “${me.ad}” ${pinLbl(r.hw)} pinine bağlı; yazılım bu pini “${to.ad}” olarak okuyor`,'warn');PIN.busy=true;try{to.fire(src+' · pin '+pinLbl(r.hw));}finally{PIN.busy=false;}return true;}
+function pinNvRows(){const out=new Map(),nv=plCodeNv();(PLX.rows||[]).filter(r=>r.ecu===PL_ECU&&/^PinMB24_S\d+P\d+_/.test(r.asw)).forEach(r=>out.set(r.asw,{n:r.asw,r,code:nv.has(r.asw)}));
+  nv.forEach((e,n)=>{if(/^PinMB24_S\d+P\d+_/.test(n)&&!out.has(n))out.set(n,{n,r:null,code:true});});return [...out.values()].sort((a,b)=>a.n<b.n?-1:1);}
+function pinHTML(){const rows=PIN_DEV.map(d=>{const m=PIN.map[d.id]||{},r=pinRoute(d.id),st=!m.hw?(m.sw?['','Yazılım '+pinLbl(m.sw)+' · tesisat pini girilmedi']:['','Doğrudan (pin atanmadı)']):r.to===d.id?['on',m.sw?'Eşleşiyor':'Tesisat pini; yazılım pini girilmedi']:r.to?['part','→ '+PIN_DEV.find(x=>x.id===r.to).ad]:['bad','Yazılım okumuyor'];
+    return `<tr><td>${esc(d.ad)}</td><td><input class="pz-num pin" data-pin="${d.id}" data-pk="hw" value="${esc(pinLbl(m.hw||''))}" placeholder="—" aria-label="${esc(d.ad)} tesisat pini"></td><td><input class="pz-num pin" data-pin="${d.id}" data-pk="sw" value="${esc(pinLbl(m.sw||''))}" placeholder="—" aria-label="${esc(d.ad)} yazılım pini"></td><td><span class="pz-pill ${st[0]}">${esc(st[1])}</span></td><td class="v"><button class="sfb" data-pintest="${d.id}">Bas</button></td></tr>`;}).join('');
+  const nvr=PLX.db?pinNvRows():[];
+  return `<div class="pz-sech"><div><h4>Tesisat · pin testi (EIOB24)</h4><p class="note">Bir butonun tesisatta bağlı olduğu pini (Tesisat) ve fonksiyonun yazılımda okunduğu pini (Yazılım) girin, ör. <code>3/15</code>. Pinler eşleşmezse butona basınca sinyal yazılımın o pine atadığı fonksiyona gider ya da hiçbir yere gitmez. Boş bırakılan satır doğrudan bağlı sayılır.</p></div>
+    <div class="pz-acts"><input class="pz-in" id="pinVeh" value="${esc(PIN.veh)}" placeholder="Araç / şasi no" aria-label="Araç" style="width:150px"><button class="sfb" data-inact="pinexp">Profili indir</button><label class="sfb">Profil yükle<input type="file" id="pinImp" accept=".json,application/json" hidden></label><button class="sfb" data-inact="pinclr">Temizle</button></div></div>
+    <div class="pz-tw"><table class="pz-t"><thead><tr><th>Cihaz</th><th>Tesisat pini</th><th>Yazılım pini</th><th>Sonuç</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <details class="pz-det"${nvr.length?'':' '}><summary>Pin manager NV’leri (${nvr.length})</summary><p class="note">Excel’de ve yüklenen C kodunda <code>PinMB24_SxxPyy_…Nv</code> adıyla geçen pin seçicileri. Seçici değerinin hangi fonksiyona karşılık geldiği pin manager kodundan çıkarılacak; şimdilik değerler burada görülür ve değiştirilir.</p>
+      ${nvr.length?`<ul class="pz-hits">${nvr.map(x=>`<li><div><code class="n">${esc(x.n)}</code><code class="b">pin ${esc(pinLbl((/_S(\d+)P(\d+)_/.exec(x.n)||[]).slice(1).map((v,i)=>i?'P'+v:'S'+v).join('')))}${x.r?' · '+esc(x.r.reserve)+' · '+esc(x.r.type):' · Excel’de yok'}${x.code?' · C kodunda':''}</code></div>${x.r?plValCell(x.r):''}</li>`).join('')}</ul>`:'<p class="note">Bulunamadı.</p>'}</details>`;}
+function intClick(e){const t=e.target.closest('button,a,input[type=checkbox]');if(!t)return false;
+  if(t.dataset.inactOn){const n=t.dataset.inactOn;cSetActive(n,t.checked).then(()=>{if(CSIM.build&&!CSIM.on&&t.checked)cSetOn(true);renderInt();});return true;}
+  if(t.dataset.inasw){CSIM.sel=t.dataset.inasw;CSIM.cur=null;cSaveCfg();setView('code');return true;}
+  if(t.dataset.indiff){INT.diff[t.dataset.indiff]=!INT.diff[t.dataset.indiff];renderInt();return true;}
+  if(t.dataset.inopen){const [a,...f]=t.dataset.inopen.split('/');CSIM.sel=a;CSIM.cur=f.join('/');cSaveCfg();setView('code');return true;}
+  if(t.dataset.inorig){const [a,...fp]=t.dataset.inorig.split('/'),fn=fp.join('/'),A=CSIM.asws[a];cAsk(`${fn} orijinal haline dönsün mü? Değişiklikleriniz silinir.`,'Orijinale dön').then(ok=>{if(!ok)return;A.files[fn].cur=A.files[fn].orig;A.dirty=true;A.rev=(A.rev||0)+1;cSaveSrc(a);cRebuildDirty().then(renderInt);});return true;}
+  if(t.dataset.pintest){const d=PIN_DEV.find(x=>x.id===t.dataset.pintest);setView('sim');d.fire('Entegrasyon · '+d.ad);return true;}
+  if(t.id==='inOn'){cSetOn(t.checked);renderInt();return true;}
+  const a=t.dataset.inact;if(!a)return false;e.preventDefault();
+  if(a==='runall')intRunAll('Entegrasyon');
+  else if(a==='rebuild')cRebuildDirty().then(()=>{log('Entegrasyon → değişen ASW’ler derlendi');renderInt();});
+  else if(a==='clear')cClearAll();
+  else if(a==='dlchg')cDownload(t,'chg');
+  else if(a==='pinexp'){const data=JSON.stringify({arac:PIN.veh,sg:'EIOB24',tarih:new Date().toISOString(),pinler:PIN.map},null,2),fn=`tesisat_${(PIN.veh||'arac').replace(/[^\w-]+/g,'_')}.json`;
+    (async()=>{let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(e){}if(dl){try{await dl.save({filename:fn,data});}catch(e){}return;}const b=new Blob([data],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=fn;document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(l.href);l.remove();},500);})();}
+  else if(a==='pinclr'){cAsk('Tüm pin atamaları silinsin mi?','Sil').then(ok=>{if(!ok)return;PIN.map={};pinSave();$('#inPins').innerHTML=pinHTML();});}
+  return true;}
+function intInput(e){const t=e.target;if(t.id==='pinVeh'){PIN.veh=t.value;pinSave();return true;}if(t.dataset.plv)return plInput(e);return false;}
+function intChange(e){const t=e.target;
+  if(t.dataset.pin){const id=t.dataset.pin,k=t.dataset.pk,v=pinNorm(t.value);const m=PIN.map[id]=PIN.map[id]||{};if(v)m[k]=v;else delete m[k];if(!m.hw&&!m.sw)delete PIN.map[id];pinSave();log(`Tesisat → ${PIN_DEV.find(d=>d.id===id).ad}: ${k==='hw'?'tesisat':'yazılım'} pini ${v?pinLbl(v):'boş'}`);$('#inPins').innerHTML=pinHTML();return true;}
+  if(t.id==='pinImp'&&t.files[0]){t.files[0].text().then(x=>{const o=JSON.parse(x);PIN.map=o.pinler||o.map||{};PIN.veh=o.arac||o.veh||'';pinSave();$('#inPins').innerHTML=pinHTML();log(`Tesisat profili yüklendi: ${PIN.veh||'(adsız)'}`);}).catch(err=>cNotice('Profil okunamadı: '+err.message,'bad'));return true;}
+  if((t.id==='inZip'||t.id==='inDir')&&t.files.length){intImport(t.files);return true;}
+  if(t.dataset.plsw)return plChange(e);
+  return false;}
+const hashView=()=>{const h=location.hash;if(h==='#gereksinimler')setView('reqs');else if(h==='#sinyaller')setView('sigs');else if(h==='#ckod')setView('code');else if(h==='#parametre')setView('par');else if(h==='#entegrasyon')setView('int');};hashView();addEventListener('hashchange',hashView);
 function needRender(now){const c=PERF_CFG[PERF.mode];if(now-PERF.lastR<1000/c.fps-4)return false;
   const p=camera.position,r=camera.rotation,key=`${p.x.toFixed(3)},${p.y.toFixed(3)},${p.z.toFixed(3)},${r.x.toFixed(4)},${r.y.toFixed(4)},${r.z.toFixed(4)},${camera.fov},${renderer.domElement.width}`;
   const anim=st.driving||Math.abs(V.speed)>0.01||DOORS.some(d=>{const x=doorS[d.id].state;return x==='OPENING'||x==='CLOSING';})||(CAB.pos>0&&CAB.pos<1)||(V.rampPos>0&&V.rampPos<1)||(V.kneelPos>0&&V.kneelPos<1)||V.wiper||(WIPERS.wph||0)>0.02||V.hazard||BTN.some(b=>b.pressT>0)||!!DEMO;

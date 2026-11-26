@@ -1,4 +1,4 @@
-# Otobüs Tasarım Stüdyosu (sürüm 1.1.3)
+# Otobüs Tasarım Stüdyosu (sürüm 1.1.4)
 
 12 m, körüksüz, 3 kapılı şehir içi otobüs. İçinde birinci şahıs gezilebilen 3D tasarım aracı (Three.js r128, tek dosya).
 
@@ -186,6 +186,13 @@ Sinyaller: DoorRelease, DoorState_K2
 ---
 # Sürümler ve yama notları
 Bundan sonra her güncelleme bir sürüm numarası alır: 1.1.0, 1.1.1 … 1.1.9, sonra 1.2.0. Yama notları uygulamada sol üstteki “Sürüm” bağlantısından da okunur.
+
+## 1.1.4 · 26.11.2026
+- **Entegrasyon sayfası** (`#entegrasyon`, göstergedeki “C kodu” butonu da buraya açar):
+  - Zip ya da klasör bırakılınca ASW’ler ayrılır, hepsi derlenir; derlenenler (G/Ç katmanı PinManager, FAP_Manager, NetworkManager, BDC_Dummy hariç) araç modunda kendiliğinden çalışır. Onay sorulmaz.
+  - Yüklü paket (ad, tarih, ASW / dosya sayısı), her ASW’nin durumu, hata mesajı ve “Çalışsın” anahtarı. Araç modu anahtarı.
+  - Elle değişen dosyalar: +/− satır, satır satır fark, “Kodda aç”, “Orijinale dön”, “Değişenleri derle”, değişenleri zip indir.
+- **Tesisat · pin testi (EIOB24)**: 15 giriş cihazı (STOP K1–K3, bebek arabası K2/K3, engelli K2/K3, yaşlı K2, AÇ butonları K1–K3, sürücü kapı butonları K1–K3). Her biri için tesisat pini ve yazılım pini (`3/15` ya da `S03P15`). Tesisat pini başka bir cihazın yazılım pinine denk gelirse basınca o cihazın fonksiyonu çalışır; hiçbir yazılım pinine denk gelmezse sinyal kaybolur. Günlüğe yazılır. Araç / şasi adıyla profil `.json` indirilir / yüklenir. Excel’deki ve C kodundaki `PinMB24_SxxPyy_…Nv` pin seçicileri listelenir. Seçici değeri → fonksiyon eşlemesi pin manager kodu gelince eklenecek.
 
 ## 1.1.3 · 10.11.2026
 - **Simülatör NV’ye göre çalışır.** Program atılmamış araçta tüm NV’ler 0’dır ve fonksiyonlar çıkış vermez. Kapılanan fonksiyonlar ve NV’leri:
