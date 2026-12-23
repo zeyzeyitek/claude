@@ -1,4 +1,6 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Otobüs Tasarım Stüdyosu</title>
+<meta name="claude:search" content="12 m, 3 kapılı şehir otobüsünün 3D simülatörü. İçinde gezilir, sürülür; kapılar, Türfreigabe, rampa ve durak istekleri denenir. Gereksinimler, sinyaller, C kodu, NV parametreleri ve EIOB24 pin tesisatı aynı sayfada test edilir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -392,6 +394,7 @@ details.cancelled>summary{cursor:pointer;font:600 12px var(--f-mono);color:var(-
 .pz-t .tag{display:inline-block;margin-top:4px;margin-right:4px;font:500 10.5px var(--f-mono);padding:1px 6px;border-radius:4px;background:var(--chip);color:var(--muted)} .pz-t .tag.imp{background:var(--accent-soft);color:var(--accent)}
 .pz-empty{text-align:center;color:var(--muted);padding:28px 12px!important;line-height:1.5}
 .pz-num{width:96px;font:500 13px var(--f-mono);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:right} .pz-num.bad{border-color:var(--warn);color:var(--warn)} .pz-bad{color:var(--warn);font:500 12px var(--f-mono)}
+.pz *,.pz *::before,.pz *::after{box-sizing:border-box}
 .pz-ta{width:100%;min-height:150px;font:500 12px/1.45 var(--f-mono);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;white-space:pre} .pz-ta.out{min-height:120px}
 .pz-lbl{font:600 12px var(--f-mono);color:var(--muted)} .pz-in{font:500 13px var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
 .pz-res{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;padding:10px 12px;border-radius:10px;background:var(--ok-soft);font-size:13px} .pz-res span{color:var(--ok);font-weight:600} .pz-res span.w{color:var(--warn)} .pz-res .note{flex-basis:100%;overflow-wrap:anywhere}
@@ -414,6 +417,7 @@ details.cancelled>summary{cursor:pointer;font:600 12px var(--f-mono);color:var(-
 tr.hot td{background:var(--accent-soft)} tr.hot .v24{background:#f0a617;box-shadow:0 0 0 3px rgba(240,166,23,.3)}
 .pm-dev{min-width:900px} .pm-dev td:first-child{min-width:180px} .pm-dev .pz-num.pin{width:130px} .pm-dev td.v{width:1%}
 .pm-bus{display:flex;gap:6px;align-items:center;font:600 13px var(--f-display)} .pm-bus select{font:500 13px var(--f-mono);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)} .pm-sig.auto{border-color:var(--ok)}
+.pm-st .pz-pill{text-transform:none}
 .pm-auto{display:inline-block;font:600 13px var(--f-mono);padding:4px 10px;border-radius:6px;background:var(--ok-soft);color:var(--ok)} .pm-sig{width:220px;padding:5px 8px;font-size:12px}
 .dtype{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:6px} .dtype select{font:500 13px var(--f-body);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 .cdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:8px;vertical-align:1px} .cdot.ok{background:var(--ok)} .cdot.idle{background:transparent;box-shadow:inset 0 0 0 2px var(--ok)} .cbad{color:var(--warn)} .cdot.bad{background:var(--warn)}
@@ -422,13 +426,14 @@ tr.hot td{background:var(--accent-soft)} tr.hot .v24{background:#f0a617;box-shad
 .cact{display:inline-flex;gap:8px;align-items:center;font-weight:600;margin-top:4px;cursor:pointer} .cact input{width:18px;height:18px;accent-color:var(--ok)}
 </style>
 
+</head><body>
 <div id="app">
   <canvas id="view" tabindex="0" aria-label="Otobüsün 3D görünümü. W A S D ile yürü, sürükleyerek bak, tekerlekle yakınlaş."></canvas>
   <div id="crosshair"></div>
   <div id="hoverLabel" class="float" hidden></div>
 
   <div id="brand" class="float">
-    <div class="eyebrow"><button class="verbtn" id="verBtn" title="Yama notlarını aç">Sürüm <b id="verNo">1.1.7</b> · yama notları</button></div>
+    <div class="eyebrow"><button class="verbtn" id="verBtn" title="Yama notlarını aç">Sürüm <b id="verNo">1.1.8</b> · yama notları</button></div>
     <h1>Solo otobüs <span class="led">12M</span> · 3 kapı</h1>
     <nav class="views" aria-label="Sayfa"><button class="vbtn" data-view="sim" aria-current="page">Simülatör</button><button class="vbtn" data-view="reqs" aria-current="false">Gereksinimler</button><button class="vbtn" data-view="sigs" aria-current="false">Sinyaller</button><button class="vbtn" data-view="code" aria-current="false">C Kod</button><button class="vbtn" data-view="int" aria-current="false">Entegrasyon</button><button class="vbtn" data-view="par" aria-current="false">Parametreler</button></nav>
   </div>
@@ -573,6 +578,7 @@ tr.hot td{background:var(--accent-soft)} tr.hot .v24{background:#f0a617;box-shad
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
+try{document.documentElement.lang='tr';}catch(e){}
 const $=s=>document.querySelector(s);
 const fail=()=>{$('#fail').hidden=false};
 if(!window.THREE){fail();return;}
@@ -593,7 +599,9 @@ const PRS={};const CSIM={asws:{},common:{},src:null,sel:null,cur:null,mods:{},er
 /* ---- araç parametreleri (NV): simülatör fonksiyonları EIOB24 NV değerine göre çalışır. Hiç program atılmamış araç = tüm NV 0 = fonksiyon yok ---- */
 const NVM={on:true,demo:false,blkT:{}};try{const v=localStorage.getItem('otobus.nvmode');if(v!=null)NVM.on=v==='1';}catch(e){}
 function nvRaw(n){const p=CSIM.params[n];if(p!=null)return +p;const g=CSIM.G&&CSIM.G[n];if(g!=null&&typeof g!=='object')return +g;const i=CSIM.paramInit&&CSIM.paramInit[n];return i!=null&&typeof i!=='object'?+i:0;}
-const nvOn=n=>!NVM.on||NVM.demo||nvRaw(n)!==0;
+/* koddaki kural: Nv ≠ 0 ise Nv, değilse _P kalibrasyonu */
+const nvEff=n=>nvRaw(n)||(/Nv$/i.test(n)?nvRaw(n.replace(/Nv$/i,'_P')):0);
+const nvOn=n=>!NVM.on||NVM.demo||nvEff(n)!==0;
 const nvOff=list=>list.find(n=>!nvOn(n))||null;
 const NV_FN=[
   {id:'rel',ad:'Türfreigabe',ne:'Kapıları otomatik moda alır, DR_StDoorRelsActv çıkışı',nv:[['DR_StsFctEnaNv','Fonksiyon etkin']]},
@@ -616,6 +624,12 @@ const DOOR_T=2.4;
 const airMin=()=>Math.min(...DOORS.map(d=>doorS[d.id].air));Object.defineProperty(V,'air',{get:airMin,enumerable:false});
 /* ---- sürüm / yama notları: 1.1.0, 1.1.1 … 1.1.9 → 1.2.0 ---- */
 const CHANGELOG=[
+ {v:'1.1.8',d:'23.12.2026',items:[
+  'Baştan sona gözden geçirme. Düzeltilenler: “AANN_PARA_1]” biçiminde (baştaki [ olmadan) kopyalanan parametre listesi okunmuyordu; aynı butona hızlı iki kez basınca PinManager sinyali 1’de takılı kalıyordu; sayfa yenilenince pin haritası Entegrasyon açılmadan hazır olmuyordu; yeni entegrasyon yüklenince NV listesi ve pin haritası eskisini gösterebiliyordu; Ctrl+R rampayı çalıştırıyordu; C kodunun engellenen kapı komutu günlüğü dolduruyordu.',
+  'Parametre listesi: Excel’de iki satırı olan 16 NV’de yalnızca Active = yes satırı kullanılır, Active = no satırlar listeye yazılmaz ve içe alınmaz. Aralık dışı değer C koduna verilmez. BESCHREIBUNG ile PARAWERT çelişirse bildirilir. Başka aracın listesi yüklenirken önceki NV’ler sıfırlanabilir.',
+  'Fonksiyon etkinliği koddaki kurala göre: Nv ≠ 0 ise Nv, değilse _P.',
+  'C kodundaki PinManager: GW_BusTyp kodları denenir, pin haritası seçilen koda göre çıkar ve çalışan koda bu kod verilir. Entegrasyon zip’inde PinManager….slx varsa otomatik yüklenir.',
+  'Görünüm: kapalı butonların lambaları yanıp sönüyordu, düzeldi. Kapı havası göstergede her kapının kendi satırında. Parametreler sayfasında metin kutuları karttan taşmıyor. Büyük harfli yazılar Türkçe kurala göre (İ).']},
  {v:'1.1.7',d:'26.11.2026',items:[
   'PinManager Simulink modeli (.slx) yüklenebiliyor: Entegrasyon sayfasına bırakın ya da “PinManager modeli (.slx)” ile seçin. Model tarayıcıda yorumlanır (Inport/Outport, Goto/From, Constant, MultiPortSwitch, Switch, Logic, RelationalOperator, DataTypeConversion, DataStoreRead, alt sistemler).',
   'Bus tipi seçilir (City Step 1/2, Coach, Intercity, Sky, Low Entry); her giriş pininin hangi sinyali ürettiği ve hangi sinyalin hangi çıkış pinine 24 V verdiği otomatik çıkar. Seçici NV’ler (PinMB24_…DigInSelNv) Parametreler’deki değerle hesaba katılır.',
@@ -1931,7 +1945,7 @@ function resetSim(){
   st.driving=false;$('#hDrive').setAttribute('aria-pressed',false);V.speed=0;DRV.force=null;rig.position.set(0,0,0);rig.rotation.y=0;
   DOORS.forEach(d=>{Object.assign(doorS[d.id],{air:AIR.start,leak:false,state:'CLOSED',err:false,pos:0,auto:false,hold:false,timer:0,reqOpen:false,lb:false,lbHit:false});doorPose(d.id,0);});
   [1,2,3].forEach(z=>Object.keys(ZR[z]).forEach(k=>ZR[z][k]=false));recompute();refreshStop();
-  Object.assign(V,{release:false,rampPos:0,rampDir:0,rampBtn:false,rampKey:1,rampErly:false,mramp:false,doorLock:false,park:true,engine:true,intLight:true,dim:false,night:false,kneel:false});
+  Object.assign(V,{release:false,rampPos:0,rampDir:0,rampBtn:false,rampKey:1,rampErly:false,mramp:false,mrBlkDis:false,doorLock:false,park:true,engine:true,intLight:true,dim:false,night:false,kneel:false});
   Object.assign(CAB,{lock:true,timer:0,open:false,pos:0});applyLighting();refreshBtns();
 }
 const DEMOS={
@@ -2068,7 +2082,7 @@ function renderBtnCard(){const b=curBtn;[...bgrid.children].forEach((c,i)=>c.set
   $('#bShow').onclick=()=>{teleport(4.9,-0.72,1.3,-1.92,-0.55);select(b.mesh,true);};updBtnCard();}
 function updBtnCard(){const b=curBtn,s=$('#bState'),p=$('#bPress');if(s)s.textContent=b.type==='toggle'?(b.get()?'AÇIK (1)':'KAPALI (0)'):b.type==='hold'?(b.get()?'BASILI (1)':'BIRAKILDI (0)')+' · rampa '+rampState():'—';if(p)p.textContent=String(b.presses||0);}
 function refreshBtns(){
-  BTN.forEach((b,i)=>{const on=(b.type==='toggle'&&b.get())||b.flashT>0||(b.ledFn&&b.ledFn());b.ledM.color.set(on?(b.flashT>0&&b.type==='momentary'?'#eafff3':'#3ddc84'):'#1a2024');bgrid.children[i].classList.toggle('on',on);});
+  BTN.forEach((b,i)=>{const on=!!((b.type==='toggle'&&b.get())||b.flashT>0||(b.ledFn&&b.ledFn()));b.ledM.color.set(on?(b.flashT>0&&b.type==='momentary'?'#eafff3':'#3ddc84'):'#1a2024');bgrid.children[i].classList.toggle('on',on);});
   updBtnCard();$('#hLight').setAttribute('aria-pressed',V.intLight);$('#hRelease').setAttribute('aria-pressed',V.release);
 }
 renderBtnCard();
@@ -2167,6 +2181,7 @@ function drawCluster(g,w,h){
     const col=s.state==='CLOSED'?'#3ddc84':s.state==='OPEN'?'#ff3b22':'#ffb000';
     g.fillStyle=col;g.fillRect(bx+bw-3,y0,7,y1-y0);if(s.state!=='CLOSED'){const e=s.pos*14;g.fillRect(bx+bw+4,y0,e,4);g.fillRect(bx+bw+4,y1-4,e,4);}
     g.textAlign='left';g.font=`700 16px ${F}`;g.fillStyle='#e8edf0';g.fillText('K'+dd.id,bx+bw+24,(y0+y1)/2-1);
+    {const a=doorS[dd.id].air;g.font=`500 11px ${F}`;g.fillStyle=a<AIR.min?'#ff3b22':a<AIR.ok?'#ffb000':'#8f9aa3';g.fillText(a.toFixed(1)+' bar',bx+bw+46,(y0+y1)/2-1);}
     g.font=`500 12px ${F}`;g.fillStyle=col;g.fillText(s.state==='POWERLESS'?'HAVA YOK · HATA':s.state==='CLOSED'?'KAPALI':s.state==='OPEN'?(s.hold?'AÇIK · BEKLE':(s.auto&&s.timer>0?'AÇIK · '+Math.ceil(s.timer)+' s':'AÇIK')):s.state==='OPENING'?'AÇILIYOR':'KAPANIYOR',bx+bw+24,(y0+y1)/2+13);});
   g.fillStyle='#8f9aa3';g.font=`500 12px ${F}`;g.textAlign='center';g.fillText('ÖN',bx+bw/2,by-4);
   g.textAlign='left';g.fillText('BÖLGE',334,by+4);
@@ -2178,9 +2193,9 @@ function drawCluster(g,w,h){
     g.fillStyle=on?'#0b0e10':'#3c464e';g.font=`700 14px ${F}`;g.textAlign='center';g.fillText(t,x+25.5,271);});
   g.save();rr(g,4,4,w-8,h-8,46);g.clip();const gl=g.createLinearGradient(0,0,0,h*0.55);gl.addColorStop(0,'rgba(255,255,255,.10)');gl.addColorStop(1,'rgba(255,255,255,0)');
   g.fillStyle=gl;g.beginPath();g.moveTo(0,0);g.lineTo(w,0);g.lineTo(w,h*0.32);g.quadraticCurveTo(w/2,h*0.5,0,h*0.32);g.closePath();g.fill();g.restore();
-  {const pwl=DOORS.filter(x=>doorS[x.id].state==='POWERLESS').map(x=>'K'+x.id),pw=pwl.length>0,lo=V.air<AIR.ok;g.textAlign='center';
+  {const pwl=DOORS.filter(x=>doorS[x.id].state==='POWERLESS').map(x=>'K'+x.id),pw=pwl.length>0;g.textAlign='center';
     if(pw&&(blink%1)<0.6){g.font=`700 17px ${F}`;const t=`${pwl.join(' · ')} ARIZASI · HAVA BASINCI DÜŞÜK`;const tw=g.measureText(t).width+28;rr(g,440-tw/2,62,tw,28,6);g.fillStyle='#ff3b22';g.fill();g.fillStyle='#0b0e10';g.fillText(t,440,82);}
-    else{g.font=`600 14px ${F}`;g.fillStyle=lo?'#ffb000':'#8f9aa3';g.fillText('Kapı havası  '+DOORS.map(x=>`K${x.id} ${doorS[x.id].air.toFixed(1)}`).join(' · ')+' bar',440,80);}}
+}
   const tt=[['DURAK FRENİ',V.stopBrake,'#ffb000'],['DURAK İSTEĞİ',V.stopReq,'#ffb000'],[V.rampKey===2?'RAMPA ACİL':'RAMPA',V.req.prm||V.rampPos>0||V.mramp||V.rampKey===2,'#4d9bff'],['KAPI AÇIK',DOORS.some(x=>doorS[x.id].state!=='CLOSED'),'#ff3b22']];
   const pos=[[168,262],[168,296],[712,262],[712,296]];
   tt.forEach(([t,on,c],i)=>{const [x,y]=pos[i];g.font=`700 14px ${F}`;const tw=g.measureText(t).width+18;
@@ -2197,7 +2212,7 @@ $('#hLight').onclick=()=>pressBtn(BTN[4],'Gösterge HUD');$('#hC').onclick=()=>s
   $('#nvSide').addEventListener('change',e=>nvMode(e.target.checked,'Yan panel'));$('#nvSideAll').onclick=()=>{nvSetAll(1,'Yan panel');updSidePanel();};
   $('#rKey').addEventListener('change',e=>setRampKey(e.target.value,'Yan panel'));$('#mrBtn').onclick=()=>{setMRamp(!V.mramp,'Yan panel');updSidePanel();};$('#mrDis').addEventListener('change',e=>{V.mrBlkDis=e.target.checked;log(`Yan panel → MR_CfgDoorBlkgDisNv=${V.mrBlkDis?1:0}`);});
   const rh=$('#rHold'),up=()=>{if(V.rampBtn)holdBtn(BB('RAMPA'),false,'Yan panel');};rh.onpointerdown=e=>{e.preventDefault();holdBtn(BB('RAMPA'),true,'Yan panel');};rh.onpointerup=up;rh.onpointerleave=up;rh.onpointercancel=up;}
-function updSidePanel(){if($('#pSig').hidden)return;{const on=NVM.on,fon=NV_FN.filter(f=>f.nv.every(([n])=>nvRaw(n)!==0)).length,t=on?`${fon} / ${NV_FN.length} fonksiyon NV’si tam etkin. NV = 0 olan fonksiyon çıkış vermez.`:'Kapalı: tüm fonksiyonlar NV’den bağımsız çalışır.';const el=$('#nvSideSt');if(el.textContent!==t)el.textContent=t;$('#nvSide').checked=on;}DOORS.forEach(d=>{const s=doorS[d.id],el=$('#air'+d.id);const t=s.air.toFixed(1)+' bar'+(s.state==='POWERLESS'?' · POWERLESS':'');if(el.textContent!==t)el.textContent=t;el.className=s.state==='POWERLESS'?'bad':s.air<AIR.ok?'warn':'';
+function updSidePanel(){if($('#pSig').hidden)return;{const on=NVM.on,fon=NV_FN.filter(f=>f.nv.every(([n])=>nvEff(n)!==0)).length,t=on?`${fon} / ${NV_FN.length} fonksiyon NV’si tam etkin. NV = 0 olan fonksiyon çıkış vermez.`:'Kapalı: tüm fonksiyonlar NV’den bağımsız çalışır.';const el=$('#nvSideSt');if(el.textContent!==t)el.textContent=t;$('#nvSide').checked=on;}DOORS.forEach(d=>{const s=doorS[d.id],el=$('#air'+d.id);const t=s.air.toFixed(1)+' bar'+(s.state==='POWERLESS'?' · POWERLESS':'');if(el.textContent!==t)el.textContent=t;el.className=s.state==='POWERLESS'?'bad':s.air<AIR.ok?'warn':'';
     const lb=document.querySelector(`[data-airleak="${d.id}"]`);lb.setAttribute('aria-pressed',s.leak);});
   $('#rState').textContent=rampState()+' · %'+Math.round(V.rampPos*100);$('#rHold').setAttribute('aria-pressed',V.rampBtn);$('#mrBtn').setAttribute('aria-pressed',V.mramp);$('#mrState').textContent=V.mramp?(mrBlk()==='open'?'açık · K3 açılma engeli':mrBlk()==='close'?'açık · K3 kapanma engeli':'açık'):'kapalı';
   const k=$('#rKey');if(k.value!==String(V.rampKey))k.value=String(V.rampKey);$('#mrDis').checked=V.mrBlkDis;}
@@ -2997,7 +3012,9 @@ async function cUnzip(buf){const u=new Uint8Array(buf),dv=new DataView(buf);let 
     if(en.method===0)return utf.decode(d);if(en.method!==8)throw new Error(en.name+': desteklenmeyen sıkıştırma ('+en.method+')');
     if(typeof DecompressionStream==='undefined')throw new Error('Tarayıcı zip açmayı desteklemiyor (DecompressionStream yok). Güncel Chrome/Edge/Firefox kullanın.');
     const ds=new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return utf.decode(await new Response(ds).arrayBuffer());};
-  return {entries:out,read};}
+  const raw=async en=>{const lo=en.lo,o=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),d=u.slice(o,o+en.csize);if(en.method===0)return d.buffer;
+    return new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();};
+  return {entries:out,read,raw};}
 /* yollardan ASW gruplama: …/ASW/<ASW>/src/*.c|h ; Cmn* ve ASW dışı .h ortak başlık */
 function cGroup(paths){const asw={},common={},skipped=[];
   paths.forEach(p=>{const parts=p.split('/').filter(Boolean),base=parts[parts.length-1];if(!/\.(c|h)$/i.test(base))return;
@@ -3164,7 +3181,9 @@ const cDrivesBrake=()=>CSIM.on&&!!CSIM.build&&!!CSIM.prod.DBSBR_StBstbrkReq;
 function cActuate(){const G=CSIM.G;
   if(CSIM.prod.DR_StDoorRelsActv){const r=!!G.DR_StDoorRelsActv;if(r!==V.release)setRelease(r,'C kodu');}
   if(cDrivesDoors())[1,2,3].forEach(z=>{const c=C_DOOR_CMD[z],st=doorS[z].state,on=l=>l.some(n=>CSIM.prod[n]&&G[n]==1);
-    if(on(c.close)){if(st==='OPEN'||st==='OPENING')closeDoor(z,'C kodu');}else if(on(c.open)){if(st==='CLOSED'||st==='CLOSING')openDoor(z,'C kodu',true);}});}
+    const cmd=on(c.close)?'c':on(c.open)?'o':'',D=doorS[z],now=performance.now();if(cmd!==D.cCmd){D.cCmd=cmd;D.cRetry=0;}if(!cmd||now<(D.cRetry||0))return;
+    /* engellenen komut (rampa, hız, kilit, hava) her 10 ms adımda değil 1,5 s’de bir yeniden denenir */
+    if(cmd==='c'?(st==='OPEN'||st==='OPENING')&&!closeDoor(z,'C kodu'):(st==='CLOSED'||st==='CLOSING')&&!openDoor(z,'C kodu',true))D.cRetry=now+1500;});}
 /* sinyal kataloğuna bağla */
 function cHook(){CSIM.added=[];const mods=Object.values(CSIM.mods);const tyOf=n=>{for(const b of mods){const t=b.typeOf(n);if(t)return t;}const h=cTypeHint(n);return h?{k:/boolean/.test(h)?'bool':'int'}:{k:'int'};};
   const mk=(n,g,isOut)=>{const get=()=>CSIM.G[n]??0;const lab=isOut?`${CSIM.prod[n]} çıkışı (C kodu)`:'C kodunun okuduğu giriş';
@@ -3544,7 +3563,7 @@ const endPtr=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
   if(ptrs.size===0)drag=null;pinch=0;};
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
 cv.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(e.deltaY*0.0012));},{passive:false});
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(VIEW!=='sim'){if(e.key==='Escape')setView('sim');return;}const k=e.key.toLowerCase();
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;if(VIEW!=='sim'){if(e.key==='Escape')setView('sim');return;}const k=e.key.toLowerCase();
   if(['1','2','3'].includes(k)&&!e.repeat){doorToggle(+k,'Klavye '+k);return;}
   if(k==='l'&&!e.repeat){pressBtn(BTN[4],'Klavye L');return;}
   if(k==='r'){if(!e.repeat)holdBtn(BB('RAMPA'),true,'Klavye R');return;}
@@ -3571,19 +3590,21 @@ setMode('walk');applyLighting();
    Excel (reserved parameters): Reserve Name = BSW PARA_NAME, ASW Name = C kodundaki Nv. Eşleşme ASW Name üzerinden. */
 const PL_ECU='eIO-B24'; // şimdilik yalnızca EIOB24
 const PLX={db:null,p:null,rows:[],byAsw:new Map(),byRes:new Map(),flt:'nz',ecu:PL_ECU,q:'',paste:'',ex:{},sach:{},offFmt:'hex',boolFmt:'bit',sec:'AANN_PARA',imp:null,out:'',nvKey:'',nv:null,msg:''};
-try{const o=JSON.parse(localStorage.getItem('otobus.pl2')||'{}');['flt','ex','sach','offFmt','boolFmt','sec'].forEach(k=>{if(o[k]!=null)PLX[k]=o[k];});}catch(e){}
-const plSave=()=>{try{localStorage.setItem('otobus.pl2',JSON.stringify({flt:PLX.flt,ex:PLX.ex,sach:PLX.sach,offFmt:PLX.offFmt,boolFmt:PLX.boolFmt,sec:PLX.sec}));}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem('otobus.pl3')||'{}');['flt','ex','sach','offFmt','boolFmt','sec'].forEach(k=>{if(o[k]!=null)PLX[k]=o[k];});if(PLX.flt==='imp')PLX.flt='nz';}catch(e){}
+const plSave=()=>{try{localStorage.setItem('otobus.pl3',JSON.stringify({flt:PLX.flt,ex:PLX.ex,sach:PLX.sach,offFmt:PLX.offFmt,boolFmt:PLX.boolFmt,sec:PLX.sec}));}catch(e){}};
 const PL_TY={bool:{bits:1,lbl:'Bit',len:1,dt:'U',max:1},uint8:{bits:8,lbl:'Byte',len:1,dt:'U',max:255},sint8:{bits:8,lbl:'Byte',len:1,dt:'S',min:-128,max:127},
   uint16:{bits:16,lbl:'Word',len:2,dt:'U',max:65535},sint16:{bits:16,lbl:'Word',len:2,dt:'S',min:-32768,max:32767},uint32:{bits:32,lbl:'DWord',len:4,dt:'U',max:4294967295},sint32:{bits:32,lbl:'DWord',len:4,dt:'S',min:-2147483648,max:2147483647}};
 function plIndex(d){PLX.db=d;const ix=Object.fromEntries(d.cols.map((c,i)=>[c,i]));PLX.rows=d.rows.map((r,i)=>({i,ecu:r[ix.ecu],reserve:r[ix.reserve],asw:r[ix.asw]||'',addr:r[ix.addr]||'',byte:+r[ix.byte]||0,bit:+r[ix.bit]||0,type:r[ix.type]||'',isRes:!!r[ix.isRes],active:!!r[ix.active],src:r[ix.src]||''}));
   PLX.byAsw=new Map();PLX.byRes=new Map();const add=(m,k,r)=>{if(!k)return;(m.get(k)||m.set(k,[]).get(k)).push(r);};
-  PLX.rows.forEach(r=>{add(PLX.byAsw,r.asw,r);add(PLX.byAsw,r.asw.toLowerCase(),r);add(PLX.byRes,r.reserve,r);add(PLX.byRes,r.reserve.toLowerCase(),r);});
+  /* aynı NV iki BSW satırındaysa (eski Active = no, yeni Active = yes) önce etkin olan */
+  [...PLX.rows].sort((a,b)=>b.active-a.active).forEach(r=>{add(PLX.byAsw,r.asw,r);add(PLX.byAsw,r.asw.toLowerCase(),r);add(PLX.byRes,r.reserve,r);add(PLX.byRes,r.reserve.toLowerCase(),r);});
   PLX.ecu=PL_ECU;}
 function plLoad(){if(PLX.p)return PLX.p;
   PLX.p=IDB.get('nvdb').catch(()=>null).then(d=>d&&d.rows?Object.assign(d,{user:true}):fetch('data/nv_params.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})).then(d=>{plIndex(d);return d;});
   PLX.p.catch(()=>{PLX.p=null;});return PLX.p;}
 /* C kodundaki Nv’ler: derlenen ASW’lerin parametreleri + yüklenen kaynaklarda geçen ...Nv adları */
-function plCodeNv(){const key=Object.keys(CSIM.asws).map(n=>n+':'+(CSIM.asws[n].rev||0)+':'+(CSIM.mods[n]?1:0)).join('|');if(PLX.nv&&PLX.nvKey===key)return PLX.nv;
+const cSig=n=>{const a=CSIM.asws[n];return n+':'+(CSIM.src&&CSIM.src.date||'')+':'+(a&&a.rev||0)+':'+(a?Object.values(a.files).reduce((t,f)=>t+(f.cur||'').length,0):0);};
+function plCodeNv(){const key=Object.keys(CSIM.asws).map(n=>cSig(n)+(CSIM.mods[n]?':1':':0')).join('|');if(PLX.nv&&PLX.nvKey===key)return PLX.nv;
   const m=new Map(),put=(p,n,built)=>{const e=m.get(p)||{built:false,asw:new Set()};if(built)e.built=true;e.asw.add(n);m.set(p,e);};
   Object.entries(CSIM.mods||{}).forEach(([n,b])=>(b.params||[]).forEach(p=>{if(/Nv$/.test(p))put(p,n,true);}));
   Object.entries(CSIM.asws||{}).forEach(([n,a])=>Object.entries(a.files).forEach(([fn,f])=>{if(/^SIM_/i.test(fn))return;const re=/\b([A-Za-z][A-Za-z0-9]*_\w*Nv)\b/g;let x;const t=f.cur||'';while((x=re.exec(t)))put(x[1],n,false);}));
@@ -3609,22 +3630,27 @@ function plEntry(r,i,v){const t=PL_TY[r.type]||PL_TY.uint8,sg=plSG(r.ecu),bool=r
   return [`[${PLX.sec}_${i}]`,`SG=${sg},0000`,`SACHNR_PSW=${PLX.sach[sg]||''},0000`,`PARA_NAME=${r.reserve},000`,'PL_TYP=0,STANDARD','PL_MODE=0,FIX_PARA','ADR_MODE=0,LID',
     `LOCAL_ID=${String(r.addr).replace(/^0x/i,'').toUpperCase().padStart(4,'0')}`,`LOCAL_ID_OFFSET=${PLX.offFmt==='hex'?plHx(r.byte,4):String(r.byte).padStart(4,'0')}`,'PARATYP=0,Value',
     `KENNWERT_BIT_LAENGE=${bits},${lbl}`,`DATATYP=${t.dt}`,`PARALAENGE=${t.len}`,`PARAMASKE=${mask}`,`PARAWERT=${val}`,`BESCHREIBUNG=${v}`].join('\r\n');}
-function plBuild(){const {rows}=plList(),inc=rows.filter(r=>!PLX.ex[r.i]),bad=inc.filter(r=>!plOk(r,plVal(plKey(r))));
+function plBuild(){const {rows}=plList(),inc=rows.filter(r=>r.active&&!PLX.ex[r.reserve]),bad=inc.filter(r=>!plOk(r,plVal(plKey(r))));
   const ok=inc.filter(r=>plOk(r,plVal(plKey(r))));PLX.out=ok.map((r,i)=>plEntry(r,i+1,plVal(plKey(r)))).join('\r\n\r\n')+(ok.length?'\r\n':'');
   const noS=[...new Set(ok.map(r=>plSG(r.ecu)))].filter(sg=>!PLX.sach[sg]);
   PLX.msg=`${ok.length} parametre listeye yazıldı.`+(bad.length?` ${bad.length} satır değer tip aralığı dışında olduğu için alınmadı: ${bad.slice(0,6).map(r=>plKey(r)).join(', ')}${bad.length>6?' …':''}.`:'')+(noS.length?` Uyarı: ${noS.join(', ')} için SACHNR_PSW boş.`:'');}
 /* araç parametre listesini içe aktar: PARA_NAME → Reserve Name → ASW Name (Nv) → değer */
-function plParse(txt){const out=[];let cur=null;txt.split(/\r?\n/).forEach(l=>{const m=l.match(/^\s*\[([^\]]+)\]?\s*$/);if(m){cur={sec:m[1]};out.push(cur);return;}const k=l.indexOf('=');if(cur&&k>0)cur[l.slice(0,k).trim().toUpperCase()]=l.slice(k+1).trim();});return out.filter(x=>x.PARA_NAME);}
-function plImport(txt,fname){const sec=plParse(txt),set=new Set(),rows=[],un=[],noCode=[],skip=[],nv=plCodeNv();let n=0;
-  sec.forEach(x=>{const pn=x.PARA_NAME.split(',')[0].trim();const rs=PLX.byRes.get(pn)||PLX.byRes.get(pn.toLowerCase())||PLX.byAsw.get(pn)||[];
-    const sg=(x.SG||'').split(',')[0].trim(),sach=(x.SACHNR_PSW||'').split(',')[0].trim();if(sg&&sach&&!PLX.sach[sg])PLX.sach[sg]=sach;
-    if(sg&&!/^EIOB/i.test(sg)){skip.push(sg);return;}if(sg&&sg.toUpperCase()!==plSG(PL_ECU)){skip.push(sg);return;}
-    let r=rs.find(y=>y.ecu===PL_ECU);if(!r){un.push(pn);return;}
-    let v=parseFloat((x.BESCHREIBUNG||'').replace(',','.'));
-    if(!Number.isFinite(v)){const w=parseInt(x.PARAWERT||'0',16)||0,mk=parseInt(x.PARAMASKE||'0',16)||0;v=r.type==='bool'?((w&(mk||1<<r.bit))?1:0):w;}
+function plParse(txt){const out=[];let cur=null;txt.split(/\r?\n/).forEach(l=>{const m=l.match(/^[\s\uFEFF]*\[([^\]]+)\]?\s*$/)||l.match(/^[\s\uFEFF]*(\w+)\]\s*$/);if(m){cur={sec:m[1]};out.push(cur);return;}const k=l.indexOf('=');if(cur&&k>0)cur[l.slice(0,k).trim().toUpperCase()]=l.slice(k+1).trim();});return out.filter(x=>x.PARA_NAME);}
+/* bölümün değeri: BESCHREIBUNG sayıysa o, değilse PARAWERT & PARAMASKE. İkisi de varsa ve uyuşmuyorsa bildirilir */
+function plSecVal(x,r){const d=(x.BESCHREIBUNG||'').trim().replace(',','.'),dv=/^-?\d+(\.0*)?$/.test(d)?+d:null;let hv=null;
+  if(/^[0-9a-f]+$/i.test(x.PARAWERT||'')){const w=parseInt(x.PARAWERT,16),mk=parseInt(x.PARAMASKE||'0',16)||0,t=PL_TY[r.type]||{};hv=r.type==='bool'?((w&(mk||1<<r.bit))?1:0):t.dt==='S'&&w>t.max?w-2**t.bits:w;}
+  return {v:dv!=null?dv:hv,conf:dv!=null&&hv!=null&&dv!==hv?hv:null};}
+async function plImport(txt,fname){const sec=plParse(txt),set=new Set(),rows=[],un=[],noCode=[],skip=[],bad=[],conf=[],old=[],nv=plCodeNv();let n=0;
+  const prev=Object.keys(CSIM.params).filter(k=>/Nv$/i.test(k)&&+CSIM.params[k]!==0);
+  if(prev.length&&await cAsk(`${prev.length} NV’nin değeri zaten 0’dan farklı. Bu liste başka bir aracınsa önce hepsini sıfırlayın; yoksa iki aracın değerleri karışır.`,'Sıfırla, sonra yükle','Üzerine ekle'))Object.keys(CSIM.params).filter(k=>/Nv$/i.test(k)).forEach(k=>plSetVal(k,null));
+  sec.forEach(x=>{const pn=x.PARA_NAME.split(',')[0].trim(),sg=(x.SG||'').split(',')[0].trim().toUpperCase(),sach=(x.SACHNR_PSW||'').split(',')[0].trim();
+    if(sg&&sg!==plSG(PL_ECU)){skip.push(sg);return;}if(sg&&sach)PLX.sach[sg]=sach;
+    const r=(PLX.byRes.get(pn)||PLX.byRes.get(pn.toLowerCase())||PLX.byAsw.get(pn)||[]).find(y=>y.ecu===PL_ECU);if(!r){un.push(pn);return;}
+    if(!r.active){old.push(pn);return;}
+    const {v,conf:c}=plSecVal(x,r);if(v==null||!plOk(r,v)){bad.push(pn+' = '+(v==null?'?':v));return;}if(c!=null)conf.push(`${pn}: BESCHREIBUNG ${v}, PARAWERT ${c}`);
     const k=plKey(r);plSetVal(k,v);set.add(k);rows.push(r);n++;if(r.asw&&!nv.has(r.asw))noCode.push(r.asw);});
-  PLX.imp={file:fname,n,set,rows,un,noCode,skip,secs:sec.length};PLX.flt='nz';plSave();
-  log(`Parametre listesi içe aktarıldı (${fname}): ${sec.length} bölüm, ${n} eşleşti, ${un.length} Excel’de yok, ${skip.length} başka SG (alınmadı)${noCode.length?`, ${noCode.length} NV yüklenen C kodunda yok`:''}`);}
+  PLX.imp={file:fname,n,set,rows,un,noCode,skip,bad,conf,old,secs:sec.length};PLX.flt='nz';plSave();
+  log(`Parametre listesi içe aktarıldı (${fname}): ${sec.length} bölüm, ${n} değer yazıldı, ${un.length} Excel’de yok, ${skip.length} başka SG, ${old.length} Active = no, ${bad.length} geçersiz değer, ${conf.length} çelişki`,bad.length||conf.length?'warn':undefined);}
 /* Excel’i sayfada içe aktar (SheetJS, gerektiğinde yüklenir) */
 function plXlsxLib(){if(window.XLSX)return Promise.resolve(window.XLSX);return new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>window.XLSX?res(window.XLSX):rej(new Error('XLSX yüklenemedi'));s.onerror=()=>rej(new Error('Excel okuyucu (SheetJS) indirilemedi'));document.head.appendChild(s);});}
 async function plImportXlsx(file){const X=await plXlsxLib();const wb=X.read(await file.arrayBuffer(),{type:'array'});const cols=['ecu','reserve','asw','alt','addr','byte','bit','type','isRes','active','nvm','src','plant'],rows=[],ecus={};
@@ -3644,7 +3670,7 @@ const plSw=(k,v,lbl)=>`<label class="sw" title="${esc(k)}"><input type="checkbox
 function plValCell(r){const k=plKey(r),v=plVal(k),t=PL_TY[r.type]||{};
   return r.type==='bool'?plSw(k,v!==0,k)+(v!==0&&v!==1?` <span class="pz-bad">${esc(String(v))}</span>`:''):`<input class="pz-num${plOk(r,v)?'':' bad'}" type="number" step="1" min="${t.min||0}" max="${t.max!=null?t.max:''}" data-plv="${esc(k)}" value="${esc(String(v))}" aria-label="${esc(k)} değeri">`;}
 const plRowOf=n=>(PLX.byAsw.get(n)||[]).find(r=>r.ecu===PL_ECU);
-function plFnState(f){const off=f.nv.filter(([n])=>nvRaw(n)===0).length;return off===0?'on':off===f.nv.length?'off':'part';}
+function plFnState(f){const off=f.nv.filter(([n])=>nvEff(n)===0).length;return off===0?'on':off===f.nv.length?'off':'part';}
 function plKpiHTML(){const nv=plCodeNv(),B=PLX.rows.filter(r=>r.ecu===PL_ECU),act=B.filter(r=>plVal(plKey(r))!==0).length,fon=NV_FN.filter(f=>plFnState(f)==='on').length;
   return `<div class="pz-kpi"><b>${act}</b><span>aktif parametre</span></div><div class="pz-kpi"><b>${fon}<small> / ${NV_FN.length}</small></b><span>fonksiyon tam etkin</span></div><div class="pz-kpi"><b>${B.filter(r=>r.asw&&nv.has(r.asw)).length}</b><span>NV C kodunda</span></div><div class="pz-kpi"><b>${B.length}</b><span>EIOB24 satırı</span></div>`;}
 function renderPar(){const m=$('#dmain');$('#docs').classList.add('pz-full');
@@ -3652,7 +3678,7 @@ function renderPar(){const m=$('#dmain');$('#docs').classList.add('pz-full');
     plLoad().then(()=>{if(VIEW==='par')renderPar();}).catch(e=>{if(VIEW==='par')m.innerHTML=`<div class="pz"><p class="note">NV listesi (data/nv_params.json) yüklenemedi: ${esc(String(e.message||e))}</p>${plXlsBtn()}</div>`;});return;}
   const flts=[['nz','Aktif'],['code','C kodunda'],['active','Excel Active'],['all','Tümü'],...(PLX.imp?[['imp','Araç listesi']]:[])];
   m.innerHTML=`<div class="pz">
-   <header class="pz-head"><div class="pz-title"><div class="eyebrow">EIOB24 · araç parametre seti</div><h3>Parametreler</h3>
+   <header class="pz-head"><div class="pz-title"><h3>EIOB24 parametre seti</h3>
       <p>Simülatör, araca yazılmış NV değerleriyle çalışır. Program atılmamış araçta tüm NV’ler 0’dır ve fonksiyonlar çıkış vermez. Bir fonksiyonu açmak için NV’sini 1 yapın ya da bir aracın parametre listesini yapıştırın.</p></div>
      <div class="pz-mode"><span>Simülatör NV’ye göre çalışsın</span>${`<label class="sw big"><input type="checkbox" id="pzMode" ${NVM.on?'checked':''} aria-label="Simülatör NV’ye göre çalışsın"><i></i></label>`}<em>${NVM.on?'Açık: NV = 0 olan fonksiyon çalışmaz':'Kapalı: tüm fonksiyonlar NV’den bağımsız çalışır'}</em></div></header>
    <div class="pz-kpis" id="pzKpi">${plKpiHTML()}</div>
@@ -3665,7 +3691,7 @@ function renderPar(){const m=$('#dmain');$('#docs').classList.add('pz-full');
     <section class="pz-card"><h4>Araç listesini içe aktar</h4><p class="note">Parametre listesini buraya yapıştırın (Ctrl+V). Yalnızca SG = EIOB24 bölümleri alınır.</p>
       <textarea id="plPaste" class="pz-ta" spellcheck="false" placeholder="[AANN_PARA_1]&#10;SG=EIOB24,0000&#10;PARA_NAME=B24_DR_p_StsFctEna,000&#10;…&#10;BESCHREIBUNG=1">${esc(PLX.paste)}</textarea>
       <div class="pz-acts"><button class="pbtn" data-plact="paste">İçe aktar</button><label class="sfb">Dosyadan<input type="file" id="plImp" accept=".txt,.ini,.par,.csv,text/plain" hidden></label></div>
-      ${PLX.imp?`<div class="pz-res"><b>${esc(PLX.imp.file)}</b><span>${PLX.imp.n} eşleşti</span>${PLX.imp.un.length?`<span class="w">${PLX.imp.un.length} Excel’de yok</span>`:''}${PLX.imp.skip.length?`<span class="w">${PLX.imp.skip.length} başka SG</span>`:''}${PLX.imp.un.length?`<div class="note">${PLX.imp.un.slice(0,6).map(esc).join(', ')}${PLX.imp.un.length>6?' …':''}</div>`:''}</div>`:''}</section>
+      ${PLX.imp?`<div class="pz-res"><b>${esc(PLX.imp.file)}</b><span>${PLX.imp.n} eşleşti</span>${PLX.imp.un.length?`<span class="w">${PLX.imp.un.length} Excel’de yok</span>`:''}${PLX.imp.skip.length?`<span class="w">${PLX.imp.skip.length} başka SG</span>`:''}${[['old','Active = no, alınmadı'],['bad','geçersiz değer, alınmadı'],['conf','çelişki (BESCHREIBUNG kullanıldı)']].map(([k,l])=>PLX.imp[k].length?`<span class="w">${PLX.imp[k].length} ${l}</span>`:'').join('')}${[...PLX.imp.un,...PLX.imp.bad,...PLX.imp.conf].length?`<div class="note">${[...PLX.imp.un,...PLX.imp.bad,...PLX.imp.conf].slice(0,8).map(esc).join(', ')}${[...PLX.imp.un,...PLX.imp.bad,...PLX.imp.conf].length>8?' …':''}</div>`:''}</div>`:''}</section>
     <section class="pz-card"><h4>Şasi parametre listesi oluştur</h4><p class="note">Tablodaki seçili satırlar <code>[${esc(PLX.sec)}_n]</code> bölümleri olarak yazılır.</p>
       <label class="pz-lbl" for="plS_EIOB24">SACHNR_PSW · EIOB24</label><input class="pz-in" id="plS_EIOB24" data-plsach="EIOB24" value="${esc(PLX.sach.EIOB24||'')}" placeholder="ör. 33258062093">
       <div class="pz-acts"><button class="pbtn" data-plact="build">Oluştur</button><button class="sfb" data-plact="dl" data-lbl="İndir .txt">İndir .txt</button><button class="sfb" data-plact="copy">Kopyala</button></div>
@@ -3678,13 +3704,13 @@ function renderPar(){const m=$('#dmain');$('#docs').classList.add('pz-full');
    </aside></div></div>`;
   renderParBody();plHits();}
 function plFnsHTML(){return NV_FN.map(f=>{const st=plFnState(f);return `<article class="pz-fn ${st}"><header><b>${esc(f.ad)}</b><span class="pz-pill ${st}">${st==='on'?'Çalışıyor':st==='off'?'Kapalı':'Kısmen'}</span></header><p>${esc(f.ne)}</p>
-  <ul>${f.nv.map(([n,l])=>{const r=plRowOf(n);return `<li><div><span>${esc(l)}</span><code>${esc(n)}</code>${r?'':'<em>Excel’de yok</em>'}</div>${plSw(n,nvRaw(n)!==0,l)}</li>`;}).join('')}</ul></article>`;}).join('');}
+  <ul>${f.nv.map(([n,l])=>{const r=plRowOf(n);return `<li><div><span>${esc(l)}</span><code>${esc(n)}</code>${r?'':'<em>Excel’de yok</em>'}${nvRaw(n)===0&&nvEff(n)!==0?'<em>_P = '+nvEff(n)+' olduğu için açık</em>':''}</div>${plSw(n,nvRaw(n)!==0,l)}</li>`;}).join('')}</ul></article>`;}).join('');}
 const plXlsBtn=()=>'<label class="sfb">Excel yükle (.xlsx)<input type="file" id="plXls" accept=".xlsx,.xlsm" hidden></label>';
-function renderParBody(){const el=$('#plBody');if(!el)return;const {rows,miss}=plList(),nv=plCodeNv(),LIM=500,inc=rows.filter(r=>!PLX.ex[r.i]).length;
+function renderParBody(){const el=$('#plBody');if(!el)return;const {rows,miss}=plList(),nv=plCodeNv(),LIM=500,inc=rows.filter(r=>r.active&&!PLX.ex[r.reserve]).length;
   const c=$('#plCount');if(c)c.innerHTML=`${rows.length} satır · ${inc} listeye dahil · <button class="linkbtn" data-plact="all1">tümünü seç</button> · <button class="linkbtn" data-plact="all0">hiçbiri</button>`;
   const empty=PLX.flt==='nz'?'Aktif parametre yok. Araç programsız: tüm NV’ler 0. Yukarıdan arayıp aktif edin ya da sağdan bir parametre listesi yapıştırın.':PLX.flt==='code'&&!Object.keys(CSIM.asws).length?'Yüklenmiş C kodu yok. C Kod sayfasından B24 kodunu yükleyin.':'Eşleşen satır yok.';
   el.innerHTML=`<div class="pz-tw"><table class="pz-t"><thead><tr><th></th><th>NV · PARA_NAME</th><th>Adres</th><th>Değer</th></tr></thead><tbody>${rows.slice(0,LIM).map(r=>{const e=r.asw&&nv.get(r.asw),k=plKey(r);
-    return `<tr${PLX.ex[r.i]?' class="off"':''}><td><input type="checkbox" data-plinc="${r.i}" ${PLX.ex[r.i]?'':'checked'} aria-label="${esc(k)} listeye"></td><td><code class="n">${esc(r.asw||'—')}</code><code class="b">${esc(r.reserve)}</code>${e?`<span class="tag">${e.built?'derlendi':'kodda'}</span>`:''}${PLX.imp&&PLX.imp.set.has(k)?'<span class="tag imp">araç listesi</span>':''}</td>
+    return `<tr${PLX.ex[r.reserve]||!r.active?' class="off"':''}><td><input type="checkbox" data-plinc="${esc(r.reserve)}" ${!r.active?'disabled title="Excel’de Active = no: listeye yazılmaz"':PLX.ex[r.reserve]?'':'checked'} aria-label="${esc(k)} listeye"></td><td><code class="n">${esc(r.asw||'—')}</code><code class="b">${esc(r.reserve)}</code>${e?`<span class="tag">${e.built?'derlendi':'kodda'}</span>`:''}${PLX.imp&&PLX.imp.set.has(k)?'<span class="tag imp">araç listesi</span>':''}${r.active?'':'<span class="tag">Active = no</span>'}${r.src==='removed'?'<span class="tag">SRC: removed</span>':''}</td>
       <td class="a">${esc(String(r.addr).replace(/^0x/i,''))}<span>·${r.byte}·${r.bit}</span><small>${esc(r.type)}</small></td><td class="v">${plValCell(r)}</td></tr>`;}).join('')||`<tr><td colspan="4" class="pz-empty">${esc(empty)}</td></tr>`}</tbody></table></div>`
     +(rows.length>LIM?`<p class="note">İlk ${LIM} satır gösteriliyor; arama ile daraltın (listeye hepsi yazılır).</p>`:'')
     +(miss.length?`<details class="pz-det"><summary>${miss.length} NV C kodunda var ama Excel’de yok</summary><div class="note">${miss.slice(0,200).map(x=>`<code>${esc(x)}</code>`).join(' ')}</div></details>`:'');}
@@ -3694,19 +3720,19 @@ function plHits(){const el=$('#plHits');if(!el)return;const q=PLX.q.trim().toLow
 function plRefresh(){const k=$('#pzKpi');if(k)k.innerHTML=plKpiHTML();const f=$('#pzFns');if(f)f.innerHTML=plFnsHTML();}
 function plClick(e){const t=e.target.closest('button,a,input[type=checkbox]');if(!t)return false;
   if(t.dataset.plflt){PLX.flt=t.dataset.plflt;plSave();document.querySelectorAll('[data-plflt]').forEach(b=>b.setAttribute('aria-pressed',b===t));renderParBody();return true;}
-  if(t.dataset.plinc!=null){const i=+t.dataset.plinc;if(t.checked)delete PLX.ex[i];else PLX.ex[i]=1;plSave();t.closest('tr').classList.toggle('off',!t.checked);return true;}
+  if(t.dataset.plinc!=null){const i=t.dataset.plinc;if(t.checked)delete PLX.ex[i];else PLX.ex[i]=1;plSave();t.closest('tr').classList.toggle('off',!t.checked);return true;}
   if(t.dataset.plsw||t.id==='pzMode')return true;
   const a=t.dataset.plact;if(!a)return false;e.preventDefault();
-  if(a==='paste'){const x=$('#plPaste').value;PLX.paste=x;if(!plParse(x).length){cNotice('Yapıştırılan metinde PARA_NAME içeren [bölüm] bulunamadı','bad');return true;}plImport(x,'yapıştırılan metin');PLX.paste='';renderPar();}
+  if(a==='paste'){const x=$('#plPaste').value;PLX.paste=x;if(!plParse(x).length){cNotice('Yapıştırılan metinde PARA_NAME içeren [bölüm] bulunamadı','bad');return true;}plImport(x,'yapıştırılan metin').then(()=>{PLX.paste='';renderPar();});}
   else if(a==='fnall1'||a==='fnall0'){nvSetAll(a==='fnall1'?1:0,'Parametreler');renderParBody();plHits();plRefresh();}
   else if(a==='build'){plBuild();$('#plOut').value=PLX.out;$('#plMsg').textContent=PLX.msg;}
   else if(a==='dl'){plDownload(t).then(()=>{$('#plOut').value=PLX.out;$('#plMsg').textContent=PLX.msg;});}
   else if(a==='copy'){plBuild();$('#plOut').value=PLX.out;$('#plMsg').textContent=PLX.msg;(navigator.clipboard?navigator.clipboard.writeText(PLX.out):Promise.reject()).then(()=>{t.textContent='Kopyalandı';setTimeout(()=>t.textContent='Kopyala',1200);}).catch(()=>{const ta=$('#plOut');ta.select();document.execCommand&&document.execCommand('copy');});}
-  else if(a==='all1'||a==='all0'){plList().rows.forEach(r=>{if(a==='all1')delete PLX.ex[r.i];else PLX.ex[r.i]=1;});plSave();renderParBody();}
+  else if(a==='all1'||a==='all0'){plList().rows.forEach(r=>{if(a==='all1')delete PLX.ex[r.reserve];else PLX.ex[r.reserve]=1;});plSave();renderParBody();}
   else if(a==='dbreset'){IDB.set('nvdb',null).catch(()=>{});PLX.db=null;PLX.p=null;PLX.imp=null;renderPar();}
   return true;}
 function plInput(e){const t=e.target;
-  if(t.dataset.plv){const n=t.dataset.plv,r=(PLX.byAsw.get(n)||PLX.byRes.get(n)||[])[0],v=t.value===''?null:+t.value;plSetVal(n,v);if(r)t.classList.toggle('bad',v!=null&&!plOk(r,v));if(PLX.imp)PLX.imp.set.delete(n);plRefresh();return true;}
+  if(t.dataset.plv){const n=t.dataset.plv,r=(PLX.byAsw.get(n)||PLX.byRes.get(n)||[])[0],v=t.value===''?null:+t.value,ok=v==null||!r||plOk(r,v);t.classList.toggle('bad',!ok);if(!ok)return true;/* aralık dışı değer koda verilmez */plSetVal(n,v);if(PLX.imp)PLX.imp.set.delete(n);plRefresh();return true;}
   if(t.id==='plQ'){PLX.q=t.value;plHits();return true;}if(t.id==='plPaste'){PLX.paste=t.value;return true;}
   if(t.dataset.plsach){PLX.sach[t.dataset.plsach]=t.value.trim();plSave();return true;}
   if(t.id==='plSec'){PLX.sec=t.value.trim()||'AANN_PARA';plSave();return true;}
@@ -3715,7 +3741,7 @@ function plChange(e){const t=e.target;
   if(t.dataset.plsw){const n=t.dataset.plsw,v=t.checked?1:0;plSetVal(n,v);if(PLX.imp)PLX.imp.set.delete(n);log(`Parametreler → ${n} = ${v}`);document.querySelectorAll(`[data-plsw="${CSS.escape(n)}"]`).forEach(x=>{if(x!==t)x.checked=t.checked;});plRefresh();if(PLX.flt==='nz')renderParBody();return true;}
   if(t.id==='pzMode'){nvMode(t.checked,'Parametreler');renderPar();return true;}
   if(t.id==='plOff'){PLX.offFmt=t.value;plSave();return true;}if(t.id==='plBool'){PLX.boolFmt=t.value;plSave();return true;}
-  if(t.id==='plImp'&&t.files[0]){const f=t.files[0];f.text().then(x=>{plImport(x,f.name);renderPar();}).catch(err=>cNotice('Liste okunamadı: '+err.message,'bad'));return true;}
+  if(t.id==='plImp'&&t.files[0]){const f=t.files[0];f.text().then(x=>plImport(x,f.name)).then(()=>renderPar()).catch(err=>cNotice('Liste okunamadı: '+err.message,'bad'));return true;}
   if(t.id==='plXls'&&t.files[0]){const f=t.files[0];plImportXlsx(f).then(()=>renderPar()).catch(err=>cNotice('Excel içe aktarılamadı: '+err.message,'bad'));return true;}
   return false;}
 /* ================= Entegrasyon: zip → otomatik derle ve çalıştır, değişen dosyalar, tesisat (pin) testi ================= */
@@ -3725,12 +3751,13 @@ async function intRunAll(src){const ns=cAswNames();if(!ns.length)return;INT.busy
     await cBuildActive();if(CSIM.build){if(CSIM.on)cInitG();else cSetOn(true);}
     INT.msg=`${Object.keys(CSIM.mods).length} ASW çalışıyor`+(bad.length?` · ${bad.length} derlenemedi`:'')+(ns.filter(n=>C_IO_ASW.test(n)).length?` · G/Ç katmanı simülatörden`:'');
     log(`${src} → entegrasyon derlendi ve çalıştırıldı: ${INT.msg}`);}
-  finally{INT.busy=false;intStatus('');if(VIEW==='int')renderInt();}}
+  finally{INT.busy=false;intStatus('');pmEnsure();if(VIEW==='int')renderInt();}}
 const intStatus=t=>{const e=$('#cImp');if(e)e.textContent=t;};
 async function intImport(files){const f=[...files];if(!f.length)return;INT.msg='';
   const sl=f.filter(x=>/\.slx$/i.test(x.name));if(sl.length){await slxImport(sl[0]);if(f.length===sl.length)return;}
   const before=CSIM.src&&CSIM.src.date;
-  if(f.length>1&&f.some(x=>(x.webkitRelativePath||'').includes('/')))await cImportFolder(f);else if(f.length===1&&await cSniff(f[0])==='zip')await cImportZip(f[0]);else{cNotice('Entegrasyon için .zip dosyası ya da klasör seçin','bad');return;}
+  if(f.length>1&&f.some(x=>(x.webkitRelativePath||'').includes('/')))await cImportFolder(f);else if(f.length===1&&await cSniff(f[0])==='zip'){await cImportZip(f[0]);
+    try{const z=await cUnzip(await f[0].arrayBuffer()),e=z.entries.filter(x=>/PinManager[^/]*\.slx$/i.test(x.name)).sort((x,y)=>x.name.length-y.name.length)[0];if(e){const b=await z.raw(e),nm=e.name.split('/').pop();await slxImport({name:nm,arrayBuffer:()=>Promise.resolve(b)});}}catch(e){log('Zip içindeki PinManager modeli okunamadı: '+e.message,'warn');}}else{cNotice('Entegrasyon için .zip dosyası ya da klasör seçin','bad');return;}
   for(let i=0;i<600&&CSIM.checking;i++)await new Promise(r=>setTimeout(r,100));
   if(CSIM.src&&CSIM.src.date!==before)await intRunAll('Entegrasyon');else if(VIEW==='int')renderInt();}
 function intChanged(){const out=[];cAswNames().forEach(n=>Object.entries(CSIM.asws[n].files).forEach(([b,f])=>{if(!/^SIM_/i.test(b)&&f.cur!==f.orig){const d=cDiff(f.orig,f.cur);out.push({asw:n,file:b,f,add:d.filter(x=>x.t==='+').length,del:d.filter(x=>x.t==='-').length,d});}}));return out;}
@@ -3740,7 +3767,7 @@ function renderInt(){if(!PLX.db)plLoad().then(()=>{if(VIEW==='int'){const p=$('#
   const dz=`<div class="in-drop" id="cDrop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>${ns.length?'Yeni entegrasyon sürümünü bırakın':'Entegrasyon zip’ini buraya bırakın'}</b><span>Zip ya da açılmış klasör: ASW’ler ayrılır, hepsi derlenir ve araç modu otomatik başlar. PinManager Simulink modeli (.slx) da buraya bırakılabilir.</span>
     <div class="pz-acts"><label class="pbtn">Zip seç<input type="file" id="inZip" accept=".zip,.slx" hidden></label><label class="sfb">Klasör seç<input type="file" id="inDir" webkitdirectory directory multiple hidden></label></div><div class="note" id="cImp" role="status">${INT.busy?'Derleniyor…':''}</div></div>`;
   m.innerHTML=`<div class="pz">
-   <header class="pz-head"><div class="pz-title"><div class="eyebrow">B24 entegrasyonu · C kodu</div><h3>Entegrasyon</h3>
+   <header class="pz-head"><div class="pz-title"><h3>B24 yazılımı ve tesisatı</h3>
      <p>Yüklenen entegrasyondaki ASW’ler tarayıcıda derlenir ve simülatörü araç gibi sürer: kapıları, Türfreigabe’yi ve durak frenini C kodu yönetir. Elle değiştirilen dosyalar aşağıda farklarıyla listelenir.</p></div>
      <div class="pz-mode"><span>Araç modu (C kodu çalışsın)</span><label class="sw big"><input type="checkbox" id="inOn" ${CSIM.on?'checked':''} ${CSIM.build?'':'disabled'} aria-label="Araç modu"><i></i></label><em>${CSIM.on?`Açık: ${CSIM.order.length} ASW, adım ${CSIM.period} ms`:CSIM.build?'Kapalı: simülatör kendi mantığıyla çalışıyor':'Derlenmiş kod yok'}</em></div></header>
    <div class="pz-kpis"><div class="pz-kpi"><b>${ns.length}</b><span>ASW yüklü</span></div><div class="pz-kpi"><b>${run}</b><span>ASW çalışıyor</span></div><div class="pz-kpi"><b>${ch.length}</b><span>dosya elle değişti</span></div><div class="pz-kpi"><b>${ns.filter(n=>intAswState(n)[0]==='bad').length}</b><span>derlenemedi</span></div></div>
@@ -3827,7 +3854,8 @@ function slxProbe(m,bus){const isPin=n=>/^PinM\w*_S\d+P\d+_(DigIn|AnaIn)$/i.test
   return {rows,outRows};}
 /* varsayılan buton ↔ sinyal eşlemesi (modelde varsa, kullanıcı tanıtmadıysa) */
 const SLX_DEV={stop:z=>`DBF_StStrqHppchBtnForDoor${z}_I`,str:z=>`D${z}PB_StDoor${z}PrmBtnInsd`,prm:z=>`D${z}W_StDoor${z}WhlchrBtnInsd`,eld:()=>'DOM_StOldMBtn_I',oef:z=>`D${z}SR_StBtnIntDoor${z}`,drv:z=>`D${z}M_StDrvrDoor${z}BtnPosn1`};
-function slxAutoSig(){if(!SLXS.m)return;const outs=new Set(SLXS.m.outputs.map(x=>x.n));PIN_DEV.forEach(d=>{if(PM.sig[d.id])return;const m=/^([a-z]+)(\d)$/.exec(d.id);if(!m||!SLX_DEV[m[1]])return;const s=SLX_DEV[m[1]](m[2]);if(outs.has(s)){PM.sig[d.id]=s;PM.auto=PM.auto||{};PM.auto[d.id]=1;}});pmSave();}
+function slxAutoSig(){if(!SLXS.m)return;const outs=new Set(SLXS.m.outputs.map(x=>x.n));PIN_DEV.forEach(d=>{if(PM.sig[d.id])return;const m=/^([a-z]+)(\d)$/.exec(d.id);if(!m||!SLX_DEV[m[1]])return;const s=SLX_DEV[m[1]](m[2]);if(outs.has(s))PM.sig[d.id]=s;});pmSave();}
+const slxIsAuto=id=>{const m=/^([a-z]+)(\d)$/.exec(id);return !!SLXS.m&&!!PM.sig[id]&&PM.sig[id]===SLX_DEV[m[1]](m[2]);};
 async function slxImport(file){const st=$('#cImp');if(st)st.textContent='Simulink modeli okunuyor…';
   try{const z=await cUnzip(await file.arrayBuffer());const ent=z.entries.find(e=>/simulink\/blockdiagram\.xml$/i.test(e.name));if(!ent)throw new Error('simulink/blockdiagram.xml yok (geçerli bir .slx değil)');
     const sysFiles={};for(const e of z.entries.filter(e=>/simulink\/systems\/[^/]+\.xml$/i.test(e.name)))sysFiles[e.name.split('/').pop().replace(/\.xml$/i,'')]=await z.read(e);
@@ -3835,41 +3863,51 @@ async function slxImport(file){const st=$('#cImp');if(st)st.textContent='Simulin
     log(`PinManager modeli yüklendi: ${file.name} · ${m.inputs.length} giriş, ${m.outputs.length} çıkış, ${m.nBlocks} blok`);}
   catch(e){cNotice('Simulink modeli okunamadı: '+e.message,'bad');}finally{if(st)st.textContent='';}
   if(VIEW==='int')renderInt();}
-IDB.get('pmslx').then(m=>{if(m&&m.systems&&m.root){SLXS.m=m;PM.key='';}}).catch(()=>{});
+IDB.get('pmslx').then(m=>{if(m&&m.systems&&m.root){SLXS.m=m;PM.key='';if(VIEW==='int'){const p=$('#inPins');if(p)p.innerHTML=pinHTML();}else setTimeout(pmEnsure,1500);}}).catch(()=>{});
 /* ---- PinManager taraması: her ham pin girişine tek tek 24 V (1) verip PinManager çıkışlarına bakar → pin ↔ sinyal haritası (o anki seçici NV’lerle) ---- */
-const PM={rows:null,key:'',busy:false,err:'',hot:new Map(),sig:{},n:0};
-try{PM.sig=JSON.parse(localStorage.getItem('otobus.pmsig')||'{}')||{};}catch(e){}
+const PM={rows:null,outRows:[],key:'',busy:false,err:'',bus:1,busIn:null,busCodes:[],pulse:new Map(),hot:new Map(),sig:{},n:0};
+try{PM.sig=JSON.parse(localStorage.getItem('otobus.pmsig')||'{}')||{};const c=localStorage.getItem('otobus.buscode');if(c!=null)PM.bus=+c;}catch(e){}
 const pmSave=()=>{try{localStorage.setItem('otobus.pmsig',JSON.stringify(PM.sig));}catch(e){}};
 const pmName=()=>cAswNames().find(n=>/^PinManager/i.test(n)&&CSIM.cache[n]&&CSIM.chk[n]&&CSIM.chk[n].ok)||null;
 const pmRunning=()=>{const n=pmName();return !!(n&&CSIM.on&&CSIM.mods[n]);};
-const pmTok=s=>{const m=/S0*(\d{1,2})_?P0*(\d{1,2})(?!\d)/i.exec(s||'');return m?`${+m[1]}/${+m[2]}`:null;};
-function pmKey(){if(SLXS.m)return 'slx:'+SLXS.m.date+':'+SLXS.bus+':'+slxParams(SLXS.m).map(p=>nvRaw(p)).join(',');const n=pmName();if(!n)return '';const b=CSIM.cache[n];return n+':'+b.rev+':'+b.params.map(p=>nvRaw(p)).join(',');}
-async function pmProbe(force){if(SLXS.m){const key=pmKey();if(!force&&PM.rows&&PM.key===key)return PM.rows;try{const r=slxProbe(SLXS.m,SLXS.bus);PM.rows=r.rows;PM.outRows=r.outRows;PM.err='';}catch(e){PM.rows=[];PM.outRows=[];PM.err=e.message;}
+const pmTok=s=>{const m=/S(\d{2,3})_?P(\d{2,3})(?!\d)/i.exec(s||'')||/S(\d)_?P(\d{1,3})(?!\d)/i.exec(s||'');return m?`${+m[1]}/${m[2].length>2?m[2]:+m[2]}`:null;};
+const useSlx=()=>!!SLXS.m&&!pmRunning();
+function pmKey(){if(useSlx())return 'slx:'+SLXS.m.date+':'+SLXS.bus+':'+slxParams(SLXS.m).map(p=>nvRaw(p)).join(',');const n=pmName();if(!n)return '';const b=CSIM.cache[n];return cSig(n)+':'+PM.bus+':'+b.params.map(p=>nvRaw(p)).join(',');}
+/* harita güncel mi? Simulink modeli eşzamanlı, C taraması arka planda */
+function pmEnsure(){if(!PM.busy&&PM.key!==pmKey())pmProbe();}
+async function pmProbe(force){if(useSlx()){const key=pmKey();if(!force&&PM.rows&&PM.key===key)return PM.rows;try{const r=slxProbe(SLXS.m,SLXS.bus);PM.rows=r.rows;PM.outRows=r.outRows;PM.err='';}catch(e){PM.rows=[];PM.outRows=[];PM.err=e.message;}
     const ps=slxParams(SLXS.m).filter(p=>/^PinM/i.test(p));PM.key=key;PM.n=PM.rows.length;PM.asw=SLXS.m.file;PM.nSel=ps.length;PM.nSelOn=ps.filter(p=>nvRaw(p)!==0).length;log(`PinManager modeli değerlendirildi (${SLX_BUS_AD[SLXS.bus]}): ${PM.rows.filter(r=>r.outs.length).length} / ${PM.rows.length} giriş pini bir sinyale bağlı, ${PM.outRows.length} çıkış pini`);return PM.rows;}
-  const n=pmName();if(!n){PM.rows=null;PM.key='';return null;}const key=pmKey();if(!force&&PM.rows&&PM.key===key)return PM.rows;if(PM.busy)return PM.rows;
-  PM.busy=true;PM.err='';const b=CSIM.cache[n];
+  const n=pmName();if(!n){PM.rows=null;PM.key='';return null;}const key=pmKey();if(!force&&PM.rows&&PM.key===key)return PM.rows;if(PM.busy)return PM.busy.then(()=>pmProbe());
+  let done;PM.busy=new Promise(r=>done=r);PM.err='';const b=CSIM.cache[n];
   try{const m=Function(b.js)(),S={},per=Math.max(5,b.steps.reduce((g,s)=>{const gcd=(a,c)=>c?gcd(c,a%c):a;return gcd(g,s.period||10);},b.steps[0].period||10)),T=Math.max(30,Math.ceil(600/per));
-    const prm=b.params.filter(p=>CSIM.params[p]!=null);
-    const setup=()=>{const G={};Object.defineProperty(G,'$S',{value:S,enumerable:false});m.$init(G);b.assume.forEach(f=>m.F['$'+f]());prm.forEach(p=>{G[p]=+CSIM.params[p];});
-      b.inputs.forEach(i=>{const v=G[i];if(Array.isArray(v))v.fill(0);else if(v==null||typeof v!=='object')G[i]=0;});b.reset.forEach(f=>m.F['$'+f]());b.init.forEach(f=>m.F['$'+f]());return G;};
+    const prm=b.params.filter(p=>CSIM.params[p]!=null),busIn=[...b.inputs,...Object.keys(b.globals||{})].find(x=>/^GW_BusTyp/i.test(x))||null;
+    const setup=(code)=>{const G={};Object.defineProperty(G,'$S',{value:S,enumerable:false});m.$init(G);b.assume.forEach(f=>m.F['$'+f]());prm.forEach(p=>{G[p]=+CSIM.params[p];});
+      b.inputs.forEach(i=>{const v=G[i];if(Array.isArray(v))v.fill(0);else if(v==null||typeof v!=='object')G[i]=0;});if(busIn&&code!=null)G[busIn]=code;b.reset.forEach(f=>m.F['$'+f]());b.init.forEach(f=>m.F['$'+f]());return G;};
     const run=(G,drv)=>{let t=0;for(let k=0;k<T;k++){t+=per;if(drv)drv(G);for(const s of b.steps){if(t%(s.period||10))continue;m.resetIt();m.F['$'+s.name]();}}};
     const out=G=>b.outputs.map(o=>{const v=G[o];return v!=null&&typeof v==='object'?null:cNum(v);});
     /* temel durum + taslak (BSW) çağrılarını kaydet */
-    const calls=new Map();(b.stubs||[]).forEach(sn=>{S[sn]=(...a)=>{if(a.every(x=>typeof x==='number')){const k=sn+'('+a.join(',')+')';if(!calls.has(k))calls.set(k,{sn,a});}return 0;};});
-    const G0=setup();run(G0);const base=out(G0);
-    const cands=[];b.inputs.forEach(i=>{const v=G0[i];if(Array.isArray(v)){for(let j=0;j<Math.min(v.length,256);j++)cands.push({k:'a',n:i,i:j,src:`${i}[${j}]`});}else if(v==null||typeof v!=='object')cands.push({k:'s',n:i,src:i});});
-    {const skip=new Set([...b.params,...b.outputs,...b.inputs]);Object.entries(b.globals||{}).forEach(([g,i])=>{if(skip.has(g)||/_(Local|Output)\.c$/i.test(i.file||''))return;const v=G0[g];if(v!=null&&typeof v==='object')return;if(pmTok(g)||/(Raw|DigIn|DigitalIn|AnIn|_DI\b|_DI_|Pin)/i.test(g))cands.push({k:'s',n:g,src:g});});}
+    const calls=new Map();let all=false;(b.stubs||[]).forEach(sn=>{S[sn]=(...a)=>{if(a.every(x=>typeof x==='number')){const k=sn+'('+a.join(',')+')';if(!calls.has(k))calls.set(k,{sn,a});}return all?1:0;};});
+    const G0=setup();run(G0);
+    const cands=[];b.inputs.forEach(i=>{if(i===busIn)return;const v=G0[i];if(Array.isArray(v)){for(let j=0;j<Math.min(v.length,256);j++)cands.push({k:'a',n:i,i:j,src:`${i}[${j}]`});}else if(v==null||typeof v!=='object')cands.push({k:'s',n:i,src:i});});
+    {const skip=new Set([busIn,...b.params,...b.outputs,...b.inputs]);Object.entries(b.globals||{}).forEach(([g,i])=>{if(skip.has(g)||/_(Local|Output)\.c$/i.test(i.file||''))return;const v=G0[g];if(v!=null&&typeof v==='object')return;if(pmTok(g)||/(Raw|DigIn|DigitalIn|AnIn|_DI\b|_DI_|Pin)/i.test(g))cands.push({k:'s',n:g,src:g});});}
+    const rows=[],outRows=[],isPinOut=k=>/^PinM\w*_S\d+P\d+_/i.test(k);let hit=null;
+    /* bus tipi: GW_BusTyp kodlarını dene (tüm girişler 1 iken kaç çıkış değişiyor); hiçbir kod seçilmediyse en çok pini bağlayan */
+    PM.busIn=busIn;PM.busCodes=[];
+    if(busIn){for(let code=0;code<=63;code++){all=false;const g0=setup(code);run(g0);const o0=out(g0);all=true;const g1=setup(code);cands.forEach(c=>{if(c.k==='s')g1[c.n]=1;else if(c.k==='a'&&Array.isArray(g1[c.n]))g1[c.n][c.i]=1;});run(g1);const k=out(g1).filter((v,j)=>v!=null&&v!==o0[j]).length;if(k)PM.busCodes.push({code,n:k});if(code%8===7)await new Promise(r=>setTimeout(r));}
+      all=false;if(!PM.busCodes.some(x=>x.code===PM.bus)&&PM.busCodes.length)PM.bus=PM.busCodes.reduce((x,y)=>y.n>x.n?y:x).code;}
     calls.forEach((c,k)=>cands.push({k:'f',n:c.sn,a:c.a,src:k}));
-    const rows=[];let hit=null;(b.stubs||[]).forEach(sn=>{S[sn]=(...a)=>hit&&hit.n===sn&&a.length===hit.a.length&&a.every((x,j)=>x===hit.a[j])?1:0;});
-    for(let ci=0;ci<cands.length&&ci<1500;ci++){const c=cands[ci];hit=c.k==='f'?c:null;const G=setup();const drv=c.k==='s'?(G=>{G[c.n]=1;}):c.k==='a'?(G=>{if(Array.isArray(G[c.n]))G[c.n][c.i]=1;}):null;run(G,drv);
+    (b.stubs||[]).forEach(sn=>{S[sn]=(...a)=>hit&&hit.n===sn&&a.length===hit.a.length&&a.every((x,j)=>x===hit.a[j])?1:0;});
+    const code=busIn?PM.bus:null,Gb=setup(code);run(Gb);const base=out(Gb);
+    for(let ci=0;ci<cands.length&&ci<1500;ci++){const c=cands[ci];hit=c.k==='f'?c:null;const G=setup(code);const drv=c.k==='s'?(G=>{G[c.n]=1;}):c.k==='a'?(G=>{if(Array.isArray(G[c.n]))G[c.n][c.i]=1;}):null;run(G,drv);
       const o=out(G),outs=[];o.forEach((v,j)=>{if(v!=null&&v!==base[j])outs.push({n:b.outputs[j],v});});
-      if(outs.length){const lbl=pmTok(c.src)||pmTok(c.n)||c.src,tok=/S0*\d{1,2}_?P0*\d{1,2}/i.exec(c.src);rows.push({key:c.src,c,lbl,src:c.src,outs,sel:b.params.filter(p=>tok&&pmTok(p)===lbl).map(p=>({n:p,v:nvRaw(p)}))});}
+      if(outs.length&&!pmTok(c.src)&&outs.every(o=>isPinOut(o.n))){outs.forEach(o=>outRows.push({sig:c.src,pin:pmTok(o.n)||o.n,out:o.n,v:o.v}));}
+      else if(outs.length){const lbl=pmTok(c.src)||pmTok(c.n)||c.src,tok=/S0*\d{1,2}_?P0*\d{1,2}/i.exec(c.src);rows.push({key:c.src,c,lbl,src:c.src,outs,sel:b.params.filter(p=>tok&&pmTok(p)===lbl).map(p=>({n:p,v:nvRaw(p)}))});}
       if(ci%25===24)await new Promise(r=>setTimeout(r));}
     rows.sort((x,y)=>{const a=/^(\d+)\/(\d+)$/.exec(x.lbl),c=/^(\d+)\/(\d+)$/.exec(y.lbl);return a&&c?(+a[1]-+c[1])||(+a[2]-+c[2]):a?-1:c?1:x.lbl<y.lbl?-1:1;});
-    PM.rows=rows;PM.key=key;PM.n=cands.length;PM.asw=n;PM.nSel=b.params.filter(p=>/^PinMB/i.test(p)).length;PM.nSelOn=b.params.filter(p=>/^PinMB/i.test(p)&&nvRaw(p)!==0).length;
+    PM.rows=rows;PM.outRows=outRows;PM.key=key.replace(/:[^:]*:([^:]*)$/,':'+PM.bus+':$1');PM.n=cands.length;PM.asw=n;PM.nSel=b.params.filter(p=>/^PinMB/i.test(p)).length;PM.nSelOn=b.params.filter(p=>/^PinMB/i.test(p)&&nvRaw(p)!==0).length;
     log(`PinManager tarandı: ${cands.length} ham giriş denendi, ${rows.length} pin bir sinyale bağlı (seçici NV’lere göre)`);}
   catch(e){PM.err=e.message;PM.rows=[];PM.key=key;log('PinManager taranamadı: '+e.message,'warn');}
-  finally{PM.busy=false;}return PM.rows;}
+  finally{PM.busy=false;done();}return PM.rows;}
 const pmRowOfSig=s=>PM.rows&&s?PM.rows.find(r=>r.outs.some(o=>o.n===s))||null:null;
 const pmRowOfPin=p=>{if(!PM.rows||!p)return null;const q=String(p).toUpperCase(),l=pinLbl(p);return PM.rows.find(r=>r.lbl===l||r.lbl.toUpperCase()===q||r.src.toUpperCase()===q)||null;};
 /* cihazın yazılım pini: PinManager haritasından (sinyal tanıtılmışsa), yoksa elle girilen */
@@ -3877,18 +3915,21 @@ function devSw(id){const r=pmRowOfSig(PM.sig[id]);return r?pinNorm(r.lbl):(PIN.m
 function devHw(id){return (PIN.map[id]||{}).hw||devSw(id);}
 /* 24 V: çalışan simülasyonda ham girişi 1 yap (C kodu → PinManager → ASW) */
 function pmEnergize(r,ms){const k=r.key,c=r.c;PM.hot.set(k,c);clearTimeout(r._t);r._t=setTimeout(()=>{PM.hot.delete(k);const G=CSIM.G;if(G){if(c.k==='s')G[c.n]=0;else if(c.k==='a'&&Array.isArray(G[c.n]))G[c.n][c.i]=0;pmApplyHot(G,true);}pmLive();},ms);pmLive();}
-function pmApplyHot(G,all){if(!PM.hot.size&&!all)return;const S=G.$S;PM.hot.forEach(c=>{if(c.k==='s')G[c.n]=1;else if(c.k==='a'){if(!Array.isArray(G[c.n]))G[c.n]=[];G[c.n][c.i]=1;}});
-  if(S){const fs=[...PM.hot.values()].filter(c=>c.k==='f');(CSIM.cache[PM.asw||pmName()]?.stubs||[]).forEach(sn=>{S[sn]=(...a)=>fs.some(h=>h.n===sn&&h.a.length===a.length&&h.a.every((x,j)=>x===a[j]))?1:0;});}}
+function pmApplyHot(G,all){
+  if(PM.pulse.size){const t=performance.now();PM.pulse.forEach((u,n)=>{if(t<u)G[n]=1;else{PM.pulse.delete(n);if(!CSIM.extIn.includes(n))G[n]=0;}});}
+  if(PM.busIn&&CSIM.forces[PM.busIn]==null&&pmRunning())G[PM.busIn]=PM.bus;
+  if(!PM.hot.size&&!all)return;const S=G.$S;PM.hot.forEach(c=>{if(c.k==='s')G[c.n]=1;else if(c.k==='a'){if(!Array.isArray(G[c.n]))G[c.n]=[];G[c.n][c.i]=1;}});
+  if(S){const fs=[...PM.hot.values()].filter(c=>c.k==='f');(CSIM.cache[pmName()]?.stubs||[]).forEach(sn=>{S[sn]=(...a)=>fs.some(h=>h.n===sn&&h.a.length===a.length&&h.a.every((x,j)=>x===a[j]))?1:0;});}}
 function pmFlash(txt){let el=$('#pinFlash');if(!el){el=document.createElement('div');el.id='pinFlash';el.setAttribute('role','status');document.getElementById('app').appendChild(el);}
   el.innerHTML=txt;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>{el.hidden=true;},2600);}
 setInterval(()=>{if(VIEW!=='int'||!PM.outRows||!PM.outRows.length)return;document.querySelectorAll('[data-pmnow]').forEach(td=>{const n=td.dataset.pmnow;let v=0;if(CSIM.on&&CSIM.G&&n in CSIM.G)v=cNum(CSIM.G[n]);else{const sg=SIGN.get(n);if(sg)v=cNum(sg.get());}const t=String(v);if(td.textContent!==t)td.textContent=t;td.parentElement.classList.toggle('hot',v!==0);});},400);
 function pmLive(){document.querySelectorAll('[data-pmrow]').forEach(tr=>tr.classList.toggle('hot',PM.hot.has(tr.dataset.pmrow)||(PM.flash&&PM.flash===tr.dataset.pmrow&&performance.now()-PM.flashT<1500)));}
-function pinRedirect(id,src){if(PIN.busy||NVM.demo)return false;const d=PIN_DEV.find(x=>x.id===id),sw=devSw(id),hw=devHw(id);if(!hw)return false;
+function pinRedirect(id,src){if(PIN.busy||NVM.demo)return false;pmEnsure();const d=PIN_DEV.find(x=>x.id===id),sw=devSw(id),hw=devHw(id);if(!hw)return false;
   const hr=pmRowOfPin(hw);PM.flash=hr?hr.key:null;PM.flashT=performance.now();setTimeout(pmLive,1600);
   const outs=hr?hr.outs.map(o=>o.n).join(', '):'';
   pmFlash(`<b>24 V</b> → EIOB24 <b>${esc(pinLbl(hw))}</b>${hr?` <span>${esc(hr.src)}</span>`:''}${outs?` → <span>${esc(outs)}</span>`:''}`);
-  if(SLXS.m){const sigs=hr?hr.outs.map(o=>o.n):[];
-    if(CSIM.on&&CSIM.build)sigs.forEach(n=>{if(CSIM.extIn.includes(n)){const old=CSIM.forces[n];CSIM.forces[n]=1;setTimeout(()=>{if(old==null)delete CSIM.forces[n];else CSIM.forces[n]=old;},400);}});
+  if(useSlx()){const sigs=hr?hr.outs.map(o=>o.n):[];
+    if(CSIM.on&&CSIM.build)sigs.forEach(n=>{if(CSIM.extIn.includes(n))PM.pulse.set(n,performance.now()+400);});
     if(!sigs.length){log(`${src} → 24 V: EIOB24 ${pinLbl(hw)} · bu pin ${SLX_BUS_AD[SLXS.bus]} bus tipinde hiçbir sinyale bağlı değil → sinyal kayboldu`,'warn');try{SFX.buzz([5.4,1,-0.5]);}catch(e){}return true;}
     const tg=PIN_DEV.filter(x=>PM.sig[x.id]&&sigs.includes(PM.sig[x.id]));log(`${src} → 24 V: EIOB24 ${pinLbl(hw)} (${hr.src}) → PinManager → ${sigs.join(', ')}`+(tg.length&&!tg.some(t=>t.id===id)?` → “${tg.map(t=>t.ad).join('”, “')}” çalışır`:''),tg.some(t=>t.id===id)?undefined:'warn');
     if(tg.some(t=>t.id===id))return false;if(!tg.length){log(`${src} → ${sigs.join(', ')} simülatörde bir butona tanıtılmadı; yalnızca C koduna gider`);return true;}
@@ -3898,19 +3939,19 @@ function pinRedirect(id,src){if(PIN.busy||NVM.demo)return false;const d=PIN_DEV.
   const to=PIN_DEV.find(x=>x.id!==id&&devSw(x.id)===hw);
   if(!to){log(`${src} → 24 V: EIOB24 ${pinLbl(hw)} · “${d.ad}” tesisatta bu pine bağlı, yazılım bu pini hiçbir fonksiyon için okumuyor → sinyal kayboldu`,'warn');try{SFX.buzz([5.4,1,-0.5]);}catch(e){}return true;}
   log(`${src} → 24 V: EIOB24 ${pinLbl(hw)} · “${d.ad}” bu pine bağlı; yazılım bu pini “${to.ad}” olarak okuyor`,'warn');PIN.busy=true;try{to.fire(src+' · pin '+pinLbl(hw));}finally{PIN.busy=false;}return true;}
-function pinHTML(){const pn=SLXS.m?SLXS.m.file:pmName();if(pn&&!PM.busy&&PM.key!==pmKey())setTimeout(()=>pmProbe().then(()=>{const p=$('#inPins');if(p&&VIEW==='int')p.innerHTML=pinHTML();}),0);
+function pinHTML(){const slx=useSlx(),pn=slx?SLXS.m.file:pmName();if(pn&&!PM.busy&&PM.key!==pmKey())setTimeout(()=>pmProbe().then(()=>{const p=$('#inPins');if(p&&VIEW==='int')p.innerHTML=pinHTML();}),0);
   const rows=PM.rows||[],allOuts=[...new Set(rows.flatMap(r=>r.outs.map(o=>o.n)))].sort();
-  const head=`<div class="pz-sech"><div><h4>Tesisat · pin testi (EIOB24)</h4><p class="note">PinManager derlendiyse her ham pin girişine tek tek 24 V verilir ve hangi sinyalin oluştuğuna bakılır; harita aracın o anki seçici NV’leriyle (bus tipi) çıkar. Bir butona basınca 24 V’un hangi pine gittiği gösterilir.</p></div>
+  const head=`<div class="pz-sech"><div><h4>Tesisat · pin testi (EIOB24)</h4><p class="note">PinManager’ın her pinine tek tek 24 V verilir, hangi sinyalin oluştuğuna bakılır. Harita seçili bus tipine ve seçici NV’lere göre çıkar. Bir butona basınca 24 V’un gittiği pin gösterilir.</p></div>
     <div class="pz-acts"><input class="pz-in" id="pinVeh" value="${esc(PIN.veh)}" placeholder="Araç / şasi no" aria-label="Araç" style="width:150px"><button class="sfb" data-inact="pinexp">Profili indir</button><label class="sfb">Profil yükle<input type="file" id="pinImp" accept=".json,application/json" hidden></label><button class="sfb" data-inact="pinclr">Temizle</button></div></div>`;
-  const st=SLXS.m?`<div class="pm-st"><span class="pz-pill on">${esc(SLXS.m.file)}</span><label class="pm-bus">Bus tipi <select id="slxBus">${SLX_BUS.map(b=>`<option value="${b}"${SLXS.bus===b?' selected':''}>${SLX_BUS_AD[b]}</option>`).join('')}</select></label><span class="note">Simulink modeli: ${SLXS.m.inputs.length} giriş, ${SLXS.m.outputs.length} çıkış, ${SLXS.m.nBlocks} blok · <b>${rows.filter(r=>r.outs.length).length}</b> / ${rows.length} giriş pini bu bus tipinde bir sinyale bağlı · ${(PM.outRows||[]).length} çıkış pini · seçici NV: ${PM.nSelOn||0} / ${PM.nSel||0} dolu${PM.err?' · Hata: '+esc(PM.err):''}</span><label class="sfb">Başka .slx<input type="file" id="slxIn" accept=".slx" hidden></label><button class="sfb" data-inact="slxrm">Modeli kaldır</button></div>`
+  const st=slx?`<div class="pm-st"><span class="pz-pill on">${esc(SLXS.m.file)}</span><label class="pm-bus">Bus tipi <select id="slxBus">${SLX_BUS.map(b=>`<option value="${b}"${SLXS.bus===b?' selected':''}>${SLX_BUS_AD[b]}</option>`).join('')}</select></label><span class="note">Simulink modeli: ${SLXS.m.inputs.length} giriş, ${SLXS.m.outputs.length} çıkış, ${SLXS.m.nBlocks} blok · <b>${rows.filter(r=>r.outs.length).length}</b> / ${rows.length} giriş pini bu bus tipinde bir sinyale bağlı · ${(PM.outRows||[]).length} çıkış pini · seçici NV: ${PM.nSelOn||0} / ${PM.nSel||0} dolu${PM.err?' · Hata: '+esc(PM.err):''}</span><label class="sfb">Başka .slx<input type="file" id="slxIn" accept=".slx" hidden></label><button class="sfb" data-inact="slxrm">Modeli kaldır</button></div>`
     :!pn?`<div class="pm-st"><span class="pz-pill">PinManager yok</span><span class="note">PinManager Simulink modelini (.slx) yükleyin ya da entegrasyonda PinManager… adlı C kodu olsun. Bus tipine göre pin ↔ sinyal haritası otomatik çıkar.</span><label class="pbtn">PinManager modeli (.slx)<input type="file" id="slxIn" accept=".slx" hidden></label></div>`
-    :`<div class="pm-st"><span class="pz-pill ${PM.busy?'part':rows.length?'on':''}">${PM.busy?'Taranıyor…':esc(pn)}</span><span class="note">${PM.busy?'Ham girişler tek tek deneniyor…':PM.err?'Hata: '+esc(PM.err):`${PM.n} ham giriş denendi · <b>${rows.length}</b> pin bir sinyale bağlı · seçici NV: ${PM.nSelOn||0} / ${PM.nSel||0} dolu${PM.nSel&&!PM.nSelOn?' — önce aracın parametre listesini Parametreler sayfasından yapıştırın':''} · ${pmRunning()?'araç modunda çalışıyor: 24 V PinManager’dan geçer':'araç modunda çalışmıyor: 24 V gösterilir, sinyal simülatörden gider'}`}</span><button class="sfb" data-inact="pmscan">Yeniden tara</button></div>`;
-  const outMap=(PM.outRows||[]).length&&SLXS.m?`<details class="pz-det"><summary>Çıkış pinleri: ECU 24 V verir (${PM.outRows.length})</summary><div class="pz-tw"><table class="pz-t pm-t"><thead><tr><th>Pin</th><th>Çıkış</th><th>Sinyal (1 olunca)</th><th>Şimdi</th></tr></thead><tbody>${PM.outRows.map(r=>`<tr data-pmout="${esc(r.sig)}"><td class="a"><i class="v24"></i>${esc(r.pin)}</td><td><code class="b">${esc(r.out)}</code></td><td><code class="n">${esc(r.sig)}</code></td><td class="a" data-pmnow="${esc(r.sig)}">0</td></tr>`).join('')}</tbody></table></div></details>`:'';
+    :`<div class="pm-st"><span class="pz-pill ${PM.busy?'part':rows.length?'on':''}">${PM.busy?'Taranıyor…':esc(pn)}</span>${PM.busIn&&PM.busCodes.length?`<label class="pm-bus">${esc(PM.busIn)} <select id="pmBus">${PM.busCodes.map(x=>`<option value="${x.code}"${x.code===PM.bus?' selected':''}>${x.code} · ${x.n} çıkış</option>`).join('')}</select></label>`:''}<span class="note">${PM.busy?'Ham girişler tek tek deneniyor…':PM.err?'Hata: '+esc(PM.err):`${PM.n} ham giriş denendi · <b>${rows.length}</b> pin bir sinyale bağlı · seçici NV: ${PM.nSelOn||0} / ${PM.nSel||0} dolu${PM.nSel&&!PM.nSelOn?' — önce aracın parametre listesini Parametreler sayfasından yapıştırın':''} · ${pmRunning()?'araç modunda çalışıyor: 24 V PinManager’dan geçer':'araç modunda çalışmıyor: 24 V gösterilir, sinyal simülatörden gider'}`}</span><button class="sfb" data-inact="pmscan">Yeniden tara</button></div>`;
+  const outMap=(PM.outRows||[]).length?`<details class="pz-det"><summary>Çıkış pinleri: ECU 24 V verir (${PM.outRows.length})</summary><div class="pz-tw"><table class="pz-t pm-t"><thead><tr><th>Pin</th><th>Çıkış</th><th>Sinyal (1 olunca)</th><th>Şimdi</th></tr></thead><tbody>${PM.outRows.map(r=>`<tr data-pmout="${esc(r.sig)}"><td class="a"><i class="v24"></i>${esc(r.pin)}</td><td><code class="b">${esc(r.out)}</code></td><td><code class="n">${esc(r.sig)}</code></td><td class="a" data-pmnow="${esc(r.sig)}">0</td></tr>`).join('')}</tbody></table></div></details>`:'';
   const map=rows.length?`<details class="pz-det" open><summary>Giriş pinleri → sinyal (${rows.length})</summary><div class="pz-tw"><table class="pz-t pm-t"><thead><tr><th>Pin</th><th>Ham giriş</th><th>PinManager sinyali</th><th>Seçici NV</th></tr></thead><tbody>${rows.map(r=>`<tr data-pmrow="${esc(r.key)}"><td class="a"><i class="v24"></i>${esc(r.lbl)}</td><td><code class="b">${esc(r.src)}</code></td><td>${r.outs.map(o=>`<code class="n">${esc(o.n)}${o.v!==1?' = '+o.v:''}</code>`).join('')||'<span class="note">bu bus tipinde bağlı değil</span>'}</td><td>${r.sel.map(s=>`<code class="b">${esc(s.n)} = ${s.v}</code>`).join('')||'<span class="note">—</span>'}</td></tr>`).join('')}</tbody></table></div></details>`:'';
   const dl=`<datalist id="pmOuts">${allOuts.map(o=>`<option value="${esc(o)}">`).join('')}</datalist>`;
   const dev=PIN_DEV.map(d=>{const m=PIN.map[d.id]||{},sr=pmRowOfSig(PM.sig[d.id]),sw=devSw(d.id),hw=devHw(d.id),to=hw&&hw!==sw?PIN_DEV.find(x=>x.id!==d.id&&devSw(x.id)===hw):null;
-    const st=!hw?['','Pin bilinmiyor · doğrudan']:hw===sw?['on','Eşleşiyor']:!sw?['','Tesisat '+pinLbl(hw)+' · yazılım pini yok']:to?['part','→ '+to.ad]:['bad','Yazılım okumuyor'];
-    return `<tr><td>${esc(d.ad)}</td><td><input class="pz-in pm-sig${PM.auto&&PM.auto[d.id]?' auto':''}" title="${PM.auto&&PM.auto[d.id]?'Modelden otomatik eşlendi':''}" list="pmOuts" data-pmsig="${d.id}" value="${esc(PM.sig[d.id]||'')}" placeholder="${allOuts.length?'sinyal seçin':'—'}" aria-label="${esc(d.ad)} sinyali"></td>
+    const st=!hw?['',slx&&!PM.sig[d.id]?'Modelde pini yok · doğrudan':'Pin bilinmiyor · doğrudan']:hw===sw?['on','Eşleşiyor']:!sw?['','Tesisat '+pinLbl(hw)+' · yazılım pini yok']:to?['part','→ '+to.ad]:['bad','Yazılım okumuyor'];
+    return `<tr><td>${esc(d.ad)}</td><td><input class="pz-in pm-sig${slxIsAuto(d.id)?' auto':''}" title="${slxIsAuto(d.id)?'Modelden otomatik eşlendi':''}" list="pmOuts" data-pmsig="${d.id}" value="${esc(PM.sig[d.id]||'')}" placeholder="${allOuts.length?'sinyal seçin':'—'}" aria-label="${esc(d.ad)} sinyali"></td>
       <td>${sr?`<span class="pm-auto">${esc(sr.lbl)}</span>`:`<input class="pz-num pin" data-pin="${d.id}" data-pk="sw" value="${esc(pinLbl(m.sw||''))}" placeholder="—" aria-label="${esc(d.ad)} yazılım pini">`}</td>
       <td><input class="pz-num pin" data-pin="${d.id}" data-pk="hw" value="${esc(pinLbl(m.hw||''))}" placeholder="${esc(sw?pinLbl(sw):'—')}" aria-label="${esc(d.ad)} tesisat pini"></td><td><span class="pz-pill ${st[0]}">${esc(st[1])}</span></td><td class="v"><button class="sfb" data-pintest="${d.id}">Bas</button></td></tr>`;}).join('');
   const nvr=PLX.db?pinNvRows():[];
@@ -3941,8 +3982,9 @@ function intInput(e){const t=e.target;if(t.id==='pinVeh'){PIN.veh=t.value;pinSav
 function intChange(e){const t=e.target;
   if(t.dataset.pin){const id=t.dataset.pin,k=t.dataset.pk,v=pinNorm(t.value);const m=PIN.map[id]=PIN.map[id]||{};if(v)m[k]=v;else delete m[k];if(!m.hw&&!m.sw)delete PIN.map[id];pinSave();log(`Tesisat → ${PIN_DEV.find(d=>d.id===id).ad}: ${k==='hw'?'tesisat':'yazılım'} pini ${v?pinLbl(v):'boş'}`);$('#inPins').innerHTML=pinHTML();return true;}
   if(t.id==='slxIn'&&t.files[0]){slxImport(t.files[0]);return true;}
+  if(t.id==='pmBus'){PM.bus=+t.value;try{localStorage.setItem('otobus.buscode',t.value);}catch(e){}log(`Entegrasyon → ${PM.busIn} = ${PM.bus}`);pmProbe(true).then(()=>{$('#inPins').innerHTML=pinHTML();});return true;}
   if(t.id==='slxBus'){SLXS.bus=t.value;try{localStorage.setItem('otobus.slxbus',t.value);}catch(e){}log(`Entegrasyon → bus tipi ${SLX_BUS_AD[t.value]}`);pmProbe(true).then(()=>{$('#inPins').innerHTML=pinHTML();});return true;}
-  if(t.dataset.pmsig){const id=t.dataset.pmsig,v=t.value.trim();if(PM.auto)delete PM.auto[id];if(v)PM.sig[id]=v;else delete PM.sig[id];pmSave();log(`Tesisat → ${PIN_DEV.find(d=>d.id===id).ad}: sinyal ${v||'boş'}${v&&pmRowOfSig(v)?' · yazılım pini '+pmRowOfSig(v).lbl:''}`);$('#inPins').innerHTML=pinHTML();return true;}
+  if(t.dataset.pmsig){const id=t.dataset.pmsig,v=t.value.trim();if(v)PM.sig[id]=v;else delete PM.sig[id];pmSave();log(`Tesisat → ${PIN_DEV.find(d=>d.id===id).ad}: sinyal ${v||'boş'}${v&&pmRowOfSig(v)?' · yazılım pini '+pmRowOfSig(v).lbl:''}`);$('#inPins').innerHTML=pinHTML();return true;}
   if(t.id==='pinImp'&&t.files[0]){t.files[0].text().then(x=>{const o=JSON.parse(x);PIN.map=o.pinler||o.map||{};PIN.veh=o.arac||o.veh||'';if(o.sinyaller){PM.sig=o.sinyaller;pmSave();}pinSave();$('#inPins').innerHTML=pinHTML();log(`Tesisat profili yüklendi: ${PIN.veh||'(adsız)'}`);}).catch(err=>cNotice('Profil okunamadı: '+err.message,'bad'));return true;}
   if((t.id==='inZip'||t.id==='inDir')&&t.files.length){intImport(t.files);return true;}
   if(t.dataset.plsw)return plChange(e);
@@ -3995,3 +4037,4 @@ try{cLoad();}catch(e){}
 requestAnimationFrame(frame);
 })();
 </script>
+</body></html>

@@ -1,4 +1,4 @@
-# Otobüs Tasarım Stüdyosu (sürüm 1.1.7)
+# Otobüs Tasarım Stüdyosu (sürüm 1.1.8)
 
 12 m, körüksüz, 3 kapılı şehir içi otobüs. İçinde birinci şahıs gezilebilen 3D tasarım aracı (Three.js r128, tek dosya).
 
@@ -9,7 +9,7 @@
 
 Çalışan fonksiyonlar: sürücü panelindeki kırmızı K1·K2·K3 butonları (kapı aç/kapa, sıkışma algılama), durak isteği butonları (cluster lambası, yolcu ekranı, kapı açılınca sıfırlanma), durak freni. Sol altta cluster, sağda sinyal tablosu ve olay günlüğü.
 
-Not: `index.html`, yayın sırasında HTML iskeletiyle sarılan bir artifact gövdesi olarak yazıldı. Yerelde açmak için bir web sunucusundan servis et.
+Not: `index.html` tam bir HTML belgesidir; yayınlanan sayfayla aynıdır. Yerelde açmak için `otobus-tasarim` klasörünü bir web sunucusundan servis et (veri dosyaları `data/` altından okunur).
 
 ## Rev C
 - Ses (WebAudio, 3D konumlu): kapı havası, kapanma uyarı bipi, durak zili, özel istek melodisi, sıkışma buzzer'ı, röle.
@@ -186,6 +186,15 @@ Sinyaller: DoorRelease, DoorState_K2
 ---
 # Sürümler ve yama notları
 Bundan sonra her güncelleme bir sürüm numarası alır: 1.1.0, 1.1.1 … 1.1.9, sonra 1.2.0. Yama notları uygulamada sol üstteki “Sürüm” bağlantısından da okunur.
+
+## 1.1.8 · 23.12.2026
+Baştan sona gözden geçirme.
+- **Parametre listesi**: `AANN_PARA_1]` (baştaki `[` olmadan) kopyalanan bölümler okunur. 16 NV’nin Excel’de iki satırı var (eski `Active = no`, yeni `Active = yes`); yalnızca etkin satır kullanılır, `Active = no` satırlar ne yazılır ne alınır. Değer `BESCHREIBUNG` sayıysa oradan, değilse `PARAWERT & PARAMASKE`; ikisi çelişirse bildirilir. Tip aralığı dışındaki değer koda verilmez. Yeni araç listesi yüklenirken önceki NV’ler sıfırlanabilir.
+- **NV kapılama**: etkin değer koddaki kuralla, `Nv ≠ 0 ? Nv : _P`.
+- **PinManager (C)**: `GW_BusTyp` 0–63 denenir, çıkış veren kodlar listelenir; harita seçili koda göre çıkar ve araç modunda koda bu değer verilir. BSW pin okumaları bütün bus tiplerinde kaydedilir. C PinManager araç modunda çalışıyorsa harita C kodundan, yoksa Simulink modelinden gelir. Pin darbesi ayrı tutulur; hızlı çift basışta sinyal 1’de takılmaz, “Elle” değerler değişmez.
+- **Entegrasyon**: zip içindeki `PinManager….slx` otomatik yüklenir. NV listesi ve pin haritası yeni kod yüklenince ya da kod değişince yenilenir; sayfa yenilendikten sonra 24 V gösterimi hemen hazırdır.
+- **Diğer**: kapalı butonların lambaları yanıp sönmüyor; kapı havası göstergede her kapının satırında; Ctrl+R rampayı çalıştırmıyor; engellenen C kapı komutu 1,5 s’de bir deneniyor; metin kutuları karttan taşmıyor; büyük harfler Türkçe.
+- **Testler repoda**: `tools/test/run.js` (Playwright + gerçek Three.js r128). `THREE_JS=<three.min.js> SLX=<model.slx> node tools/test/run.js [core params pinc slx demo]`. Parçalar bağımsızdır, ayrı süreçlerde paralel çalıştırılabilir. SLX dosyası depoya konmaz.
 
 ## 1.1.7 · 26.11.2026
 - **PinManager Simulink modeli (.slx)**: Entegrasyon sayfasına bırakılır ya da “PinManager modeli (.slx)” ile seçilir; tarayıcıda saklanır. `.slx` açılıp `simulink/blockdiagram.xml` okunur; kök, en çok `PinMB24_SxxPyy_DigIn/AnaIn` girişi olan alt sistemdir. Desteklenen bloklar: Inport, Outport, Goto/From, Constant (sayı, `uint8(0)` ya da parametre adı → NV değeri), MultiPortSwitch, Switch, Logic, RelationalOperator, DataTypeConversion, Product, DataStoreRead (NV), UnitDelay (başlangıç değeri), alt sistemler. `MAN_Library/BusTypeSelection` kütüphane bloğunun içeriği dosyada yok; bus tipi doğrudan seçilir (çıkışlarının hangi `BusTypXxx` bayrağına gittiği modelden okunur).

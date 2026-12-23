@@ -365,7 +365,7 @@ function compile(fileMap,opts){
     case 'pre':case 'post':{const l=lval(e.e);const lt=!l.ty||l.ty.k==='unk'||l.ty.k==='ptr'?null:l.ty;const one={js:'1',ty:TY.i32};const v=binop(e.op==='++'?'+':'-',{js:l.get,ty:l.ty},one);const nv=conv(lt,v.js,v.ty);
       if(e.k==='pre')return {js:l.set(nv),ty:l.ty};return {js:`(($t=${l.get}),${l.set(nv)},$t)`,ty:l.ty};}
     case 'call':{if(e.f.k!=='id')throw new CErr('Fonksiyon işaretçileri desteklenmiyor',e.tok);const name=e.f.name;
-      if(F.has(name)||protos.has(name)){const fd=F.get(name)||protos.get(name);if(!F.has(name)){ctx.warnings.push({msg:`Tanımsız fonksiyon ${name}() (yalnızca bildirimi var, gövdesi yüklenen dosyalarda yok) → simülasyonda 0 döndürüyor`,file:e.tok&&e.tok.f,line:e.tok&&e.tok.l});(io.stubs=io.stubs||new Set()).add(name);return {js:`((${e.args.map(x=>gen(x).js).join(',')||'0'}),0)`,ty:fd.ret&&fd.ret.k!=='void'?fd.ret:TY.i32};}
+      if(F.has(name)||protos.has(name)){const fd=F.get(name)||protos.get(name);if(!F.has(name)){ctx.warnings.push({msg:`Tanımsız fonksiyon ${name}() (yalnızca bildirimi var, gövdesi yüklenen dosyalarda yok) → simülasyonda 0 döndürüyor`,file:e.tok&&e.tok.f,line:e.tok&&e.tok.l});(io.stubs=io.stubs||new Set()).add(name);{const A=e.args.map(x=>gen(x).js).join(','),N=JSON.stringify(name);return {js:`(G.$S&&G.$S[${N}]?G.$S[${N}](${A}):((${A||'0'}),0))`,ty:fd.ret&&fd.ret.k!=='void'?fd.ret:TY.i32};}}
         io.funcsCalled.add(name);const args=e.args.map((a,i)=>{const x=gen(a);const pt=fd.params[i]&&fd.params[i].ty;return pt&&pt.k!=='ptr'&&pt.k!=='struct'&&pt.k!=='arr'?conv(pt,x.js,x.ty):x.js;});
         return {js:`F.${id(name)}(${args.join(',')})`,ty:fd.ret};}
       const gs=resolveGetSet(name);
@@ -376,7 +376,7 @@ function compile(fileMap,opts){
       if(name==='memset'||name==='memcpy'||name==='memmove'){const a=e.args.map(x=>gen(x).js);return {js:name==='memset'?`$mset(${a[0]},${a[1]})`:`$mcpy(${a[0]},${a[1]})`,ty:TY.u32};}
       if(name==='abs'||name==='labs')return {js:`Math.abs(${gen(e.args[0]).js})`,ty:TY.i32};
       ctx.warnings.push({msg:`Tanımsız fonksiyon ${name}() → simülasyonda 0 döndürüyor`,file:e.tok&&e.tok.f,line:e.tok&&e.tok.l});(io.stubs=io.stubs||new Set()).add(name);
-      return {js:`((${e.args.map(x=>gen(x).js).join(',')||'0'}),0)`,ty:TY.i32};}
+      {const A=e.args.map(x=>gen(x).js).join(','),N=JSON.stringify(name);return {js:`(G.$S&&G.$S[${N}]?G.$S[${N}](${A}):((${A||'0'}),0))`,ty:TY.i32};}}
     case 'sizeofE':return {js:'4',ty:TY.u32};
     default:throw new CErr('Desteklenmeyen ifade',e.tok);}}
   function genStmt(s,ind){const I='  '.repeat(ind);
@@ -442,7 +442,7 @@ const $mset=(o,v)=>{if(o&&typeof o==='object'){for(const k in o){if(o[k]&&typeof
   const globals={};for(const [n,g] of G)globals[n]={ty:g.ty,file:g.tok&&g.tok.f,line:g.tok&&g.tok.l,calib:!!(g.tok&&/_Local\.c$/i.test(g.tok.f)&&/_P$/.test(n))};
   let mod=null;if(!opts.noMod)try{mod=Function(js)();}catch(e){throw new CErr('İç hata (üretilen JS): '+e.message,null);}
   const types={};[...io.inputs,...io.outputs,...io.params].forEach(n=>{const t=typeOfGlobal(n);if(t)types[n]=tyName(t);});
-  const res={mod,js,steps,types,init,reset,assume,inputs:[...io.inputs].sort(),outputs:[...io.outputs].sort(),params:[...io.params].sort(),missingInc:[...ctx.missingInc].sort(),warnings:dedupe(ctx.skippedFiles.map(x=>({msg:x.file+': '+x.msg,file:x.file,line:x.line})).concat(ctx.warnings,(ctx.ppWarn||[]).slice(0,20).map(x=>({msg:'Başlıkta açılamayan makro atlandı: '+x.msg,file:x.file,line:x.line})),(ctx.hdrSkips||[]).slice(0,30).map(x=>({msg:'Başlıktaki tanım atlandı (simülasyon için gerekmiyor): '+x.msg,file:x.file,line:x.line})))),hdrSkips:(ctx.hdrSkips||[]).length,skippedFiles:ctx.skippedFiles,globals,typeOf:n=>typeOfGlobal(n)};if(opts.noMod){delete res.mod;delete res.typeOf;}return res;}
+  const res={mod,js,steps,types,init,reset,assume,stubs:[...(io.stubs||[])].sort(),inputs:[...io.inputs].sort(),outputs:[...io.outputs].sort(),params:[...io.params].sort(),missingInc:[...ctx.missingInc].sort(),warnings:dedupe(ctx.skippedFiles.map(x=>({msg:x.file+': '+x.msg,file:x.file,line:x.line})).concat(ctx.warnings,(ctx.ppWarn||[]).slice(0,20).map(x=>({msg:'Başlıkta açılamayan makro atlandı: '+x.msg,file:x.file,line:x.line})),(ctx.hdrSkips||[]).slice(0,30).map(x=>({msg:'Başlıktaki tanım atlandı (simülasyon için gerekmiyor): '+x.msg,file:x.file,line:x.line})))),hdrSkips:(ctx.hdrSkips||[]).length,skippedFiles:ctx.skippedFiles,globals,typeOf:n=>typeOfGlobal(n)};if(opts.noMod){delete res.mod;delete res.typeOf;}return res;}
 function dedupe(w){const s=new Set();return w.filter(x=>{const k=x.msg;if(s.has(k))return false;s.add(k);return true;});}
 const tyName=t=>!t?'?':t.k==='bool'?'boolean':t.k==='int'?(t.signed?'int':'uint')+t.bits:t.k==='float'?'real'+(t.bits===32?'32':''):t.k;
 return {compile,CErr,tyName};
